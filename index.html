@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모션딕 (MotionDict) — 사장님 홈페이지 상황별 모션 프롬프트 사전</title>
+<meta name="description" content="사장님 홈페이지 상황별로 고르는 모션 효과 47종을 카드에서 바로 재생해 눈으로 고르고, 프롬프트를 복사해 홈페이지 제작과 영상 제작에 바로 쓰는 오픈소스 모션 사전 모션딕(MotionDict)입니다. 첫인상·가격·예약·후기·메뉴·안내 상황별 추천과 조합 예시를 제공합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Motion Prompt Dictionary">
+<meta property="og:title" content="모션딕 (MotionDict) — 사장님 홈페이지 상황별 모션 프롬프트 사전">
+<meta property="og:description" content="사장님 홈페이지 상황별로 고르는 모션 효과 47종. 눈으로 보고 골라 프롬프트까지 복사하는 오픈소스 사전 모션딕.">
+<meta property="og:url" content="https://destinykim.github.io/motion-prompt-dict/">
+<link rel="canonical" href="https://destinykim.github.io/motion-prompt-dict/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "모션딕은 어떻게 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "위쪽 상황 버튼으로 지금 만드는 화면(첫인상·가격·예약 등)에 맞는 효과를 고르고, 카드에서 움직임을 눈으로 확인한 뒤 프롬프트 복사 버튼을 눌러 AI 코딩 도구나 영상 제작 도구에 붙여넣으면 됩니다. 효과 두 개를 섞고 싶으면 조합 예시를 누르거나 아래 조합 만들기를 쓰세요."}}, {"@type": "Question", "name": "왜 상황별로 나눴나요?", "acceptedAnswer": {"@type": "Answer", "text": "움직임 이름만으로는 어디에 써야 할지 알기 어렵기 때문입니다. 이 사전은 사장님 홈페이지 제작 경험을 바탕으로 효과를 첫인상·가격·혜택·예약·문의·후기·신뢰·메뉴·상품·안내·이동 상황으로 나눠, 만드는 화면에 맞는 움직임을 바로 고를 수 있게 했습니다."}}, {"@type": "Question", "name": "모션을 많이 넣으면 좋은가요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 모션은 예약 버튼, 가격 카드, 예약 단계처럼 행동이 일어나는 전환 지점에만 쓰는 것이 좋습니다. 본문 읽기를 방해하는 움직임은 빼고, 검색 노출 구조를 먼저 잡은 뒤 모션을 얹으세요."}}, {"@type": "Question", "name": "홈페이지 빌더(아임웹 등)에도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "프롬프트는 AI 코딩 도구에 붙여넣는 지시문이라, 코드 위젯이나 커스텀 코드를 넣을 수 있는 빌더에서 적용할 수 있습니다. 적용 전에는 시안에서 먼저 검증하고, 모바일에서도 동작하는지 확인하세요."}}, {"@type": "Question", "name": "이 사전의 효과를 고객 사이트에 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 이 저장소의 프롬프트와 데모 코드는 MIT 라이선스라 고객 사이트를 포함해 자유롭게 사용할 수 있습니다. 새 효과를 추가하고 싶다면 GitHub 저장소에 PR을 보내주세요."}}]}</script>
+<style>
+:root{--navy:#12284B;--cream:#F7F3EA;--ink:#1B2432;--muted:#5B7186;--line:#DDD6C7;--accent:#C8432B;--white:#fff;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.site{background:var(--navy);color:#fff}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;color:#fff;text-decoration:none}
+.logo small{display:block;font-size:11px;font-weight:500;color:#B9C9DE}
+nav.site a{color:#EAF0F8;text-decoration:none;margin-left:18px;font-size:14px}
+nav.site a:hover{text-decoration:underline}
+nav.site a.on{color:#fff;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:2px}
+.hero{padding:44px 0 8px}
+.hero .kicker{display:flex;align-items:center;gap:10px;color:var(--accent);font-weight:700;font-size:13px}
+.hero .kicker::before{content:"";width:28px;height:2px;background:var(--accent)}
+.hero h1{font-size:34px;margin:10px 0 8px;line-height:1.3}
+.hero p{color:var(--muted);max-width:720px;margin:0}
+.toolbar{position:sticky;top:0;background:var(--cream);padding:16px 0 12px;z-index:5;border-bottom:1px solid var(--line)}
+.toolbar .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search{flex:1;min-width:200px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff}
+.cat-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+.cat-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.count-note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;padding:22px 0 8px}
+.fx-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.fx-stage{height:150px;background:#FBF8F1;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.fx-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.fx-title{display:flex;align-items:center;gap:8px}
+.fx-title h3{margin:0;font-size:17px}
+.fx-eng{font-size:12px;color:var(--muted)}
+.fav-btn{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:8px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted)}
+.fav-btn.on{color:var(--accent);border-color:var(--accent)}
+.fav-btn.on svg path{fill:var(--accent)}
+.fx-when{margin:0;font-size:13px;color:var(--muted)}
+.fx-meta{margin:0;font-size:11.5px;color:var(--accent);font-weight:600}
+.fx-prompt{margin:0;font-size:12.5px;background:#FBF8F1;border:1px solid var(--line);border-radius:10px;padding:10px;line-height:1.55;color:#3A4656}
+.fx-actions{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.copy-btn{flex:1;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:10px;font-weight:700;font-size:13px;cursor:pointer}
+.copy-btn:hover{background:#1B3A68}
+.replay-btn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;cursor:pointer}
+.fx-img{font-size:12px;color:#3A4656;background:#FDF6EE;border:1px solid #EFDCC3;border-radius:10px;padding:9px 10px;line-height:1.55}
+.fx-img span{color:var(--muted)}
+.img-btn{background:#fff;border:1px solid #E5C98A;border-radius:10px;padding:10px 12px;font-size:12.5px;cursor:pointer;color:#7A5A20;font-weight:700}
+.fx-pairs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--muted)}
+.pair-chip{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;font-size:11.5px;cursor:pointer;color:var(--ink)}
+.pair-chip:hover{border-color:var(--accent);color:var(--accent)}
+/* 데모 요소 */
+.demo-btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 26px;font-size:15px;font-weight:700;cursor:pointer}
+.demo-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;text-align:center;box-shadow:0 4px 14px rgba(18,40,75,.07)}
+.demo-card b{display:block;font-size:16px}
+.demo-card span{font-size:12.5px;color:var(--muted)}
+.demo-text{font-size:20px;font-weight:700;margin:0;text-align:center}
+.demo-num{text-align:center}
+.demo-num .count-num{font-size:36px;font-weight:800;color:var(--navy)}
+.demo-num small{display:block;color:var(--muted);font-size:12px}
+.demo-barwrap{width:70%;text-align:center}
+.demo-barwrap p{font-size:12px;color:var(--muted);margin:8px 0 0}
+.demo-bar{height:4px;background:var(--accent);border-radius:2px;width:0}
+/* 효과 애니메이션 (루프 재생) */
+.fx-fade-in .demo-text{animation:kFadeIn 2.6s ease infinite}
+@keyframes kFadeIn{0%{opacity:0}35%,80%{opacity:1}100%{opacity:0}}
+.fx-rise-up .demo-card{animation:kRise 2.6s ease infinite}
+@keyframes kRise{0%{opacity:0;transform:translateY(24px)}35%,80%{opacity:1;transform:none}100%{opacity:0}}
+.fx-slide-in .demo-card{animation:kSlideIn 2.6s ease infinite}
+@keyframes kSlideIn{0%{opacity:0;transform:translateX(-40px)}35%,80%{opacity:1;transform:none}100%{opacity:0}}
+.fx-scale-in .demo-btn{animation:kScaleIn 2.6s ease infinite}
+@keyframes kScaleIn{0%{opacity:0;transform:scale(.85)}35%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.fx-rotate-in .demo-card{animation:kRotIn 2.6s ease infinite}
+@keyframes kRotIn{0%{opacity:0;transform:rotate(-6deg)}35%,80%{opacity:1;transform:none}100%{opacity:0}}
+.fx-blur-in .demo-text{animation:kBlur 2.6s ease infinite}
+@keyframes kBlur{0%{opacity:0;filter:blur(8px)}35%,80%{opacity:1;filter:none}100%{opacity:0}}
+.letters-demo span{display:inline-block;animation:kLetter 2.6s ease infinite}
+@keyframes kLetter{0%{opacity:0;transform:translateY(10px)}30%,85%{opacity:1;transform:none}100%{opacity:0}}
+.lined{position:relative;display:inline-block}
+.drawline{position:absolute;left:0;bottom:-6px;height:3px;background:var(--accent);width:100%;transform-origin:left;animation:kLine 2.6s ease infinite}
+@keyframes kLine{0%{transform:scaleX(0)}40%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.fx-fade-out .demo-text{animation:kFadeOut 2.6s ease infinite}
+@keyframes kFadeOut{0%,25%{opacity:1}60%,90%{opacity:0}100%{opacity:1}}
+.fx-sink-out .demo-card{animation:kSink 2.6s ease infinite}
+@keyframes kSink{0%,25%{opacity:1;transform:none}60%,90%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+.fx-scale-out .demo-card{animation:kScaleOut 2.6s ease infinite}
+@keyframes kScaleOut{0%,25%{opacity:1;transform:scale(1)}60%,90%{opacity:0;transform:scale(.9)}100%{opacity:1;transform:scale(1)}}
+.fx-slide-out .demo-card{animation:kSlideOut 2.6s ease infinite}
+@keyframes kSlideOut{0%,25%{opacity:1;transform:none}60%,90%{opacity:0;transform:translateX(40px)}100%{opacity:1;transform:none}}
+.fx-bounce .demo-btn{animation:kBounce 2.2s ease infinite}
+@keyframes kBounce{0%,100%{transform:none}20%{transform:translateY(-8px)}40%{transform:none}55%{transform:translateY(-4px)}70%{transform:none}}
+.fx-shake .demo-btn{animation:kShake 2.2s ease infinite}
+@keyframes kShake{0%,60%,100%{transform:none}65%{transform:translateX(-6px)}72%{transform:translateX(6px)}79%{transform:translateX(-5px)}86%{transform:translateX(5px)}93%{transform:none}}
+.fx-pulse .demo-btn{animation:kPulse 1.6s ease-in-out infinite}
+@keyframes kPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.fx-shine .demo-card{position:relative;overflow:hidden}
+.fx-shine .demo-card::after{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:kShine 2.4s ease infinite}
+@keyframes kShine{0%{left:-60%}55%,100%{left:130%}}
+.fx-tilt .demo-card{transition:transform .35s ease}
+.fx-tilt .demo-card:hover{transform:perspective(500px) rotateY(-7deg) rotateX(4deg)}
+.wave-demo span{display:inline-block;animation:kWave 1.6s ease infinite}
+@keyframes kWave{0%,100%{transform:none}50%{transform:translateY(-6px)}}
+.fx-reveal .demo-card{animation:kReveal 3s ease infinite}
+@keyframes kReveal{0%{opacity:0;transform:translateY(20px)}30%,85%{opacity:1;transform:none}100%{opacity:0}}
+.parabox{position:relative;width:220px;height:100px;border-radius:12px;overflow:hidden;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.para-bg{position:absolute;inset:-18px;background:repeating-linear-gradient(45deg,#E9DFC9 0 14px,#F3EBD8 14px 28px);animation:kPara 3.4s ease-in-out infinite alternate}
+.parabox span{position:relative;background:#fff;padding:4px 10px;border-radius:8px;font-size:12.5px;font-weight:700}
+@keyframes kPara{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
+.swapbox{position:relative;width:200px;height:100px}
+.swapbox div{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;border:1px solid var(--line)}
+.swap-a{background:#EAF0F8;animation:kSwapA 3.4s ease infinite}
+.swap-b{background:#FBE9E2;animation:kSwapB 3.4s ease infinite}
+@keyframes kSwapA{0%,40%{opacity:1}55%,90%{opacity:0}100%{opacity:1}}
+@keyframes kSwapB{0%,40%{opacity:0}55%,90%{opacity:1}100%{opacity:0}}
+.fx-progress .demo-bar{animation:kProg 3s ease infinite}
+@keyframes kProg{0%{width:0}70%,90%{width:100%}100%{width:0}}
+.marquee{overflow:hidden;width:100%}
+.marquee-in{display:flex;width:max-content;animation:kMarq 9s linear infinite;font-weight:700;font-size:15px;white-space:nowrap}
+.marquee:hover .marquee-in{animation-play-state:paused}
+@keyframes kMarq{from{transform:none}to{transform:translateX(-50%)}}
+.fx-pull-button .demo-btn{transition:transform .18s ease}
+.fx-press .demo-btn{transition:transform .12s ease,box-shadow .12s ease;box-shadow:0 4px 0 #9E3220}
+.fx-press .demo-btn:active{transform:scale(.97);box-shadow:0 1px 0 #9E3220}
+.flipcard{width:180px;height:100px;perspective:600px}
+.flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s ease}
+.flipcard:hover .flip-in,.flipcard:active .flip-in{transform:rotateY(180deg)}
+.flip-f,.flip-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;border:1px solid var(--line)}
+.flip-f{background:#fff}
+.flip-b{background:var(--navy);color:#fff;transform:rotateY(180deg)}
+.unfoldrow{display:flex;gap:8px;width:88%}
+.ufcard{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 6px;text-align:center;font-weight:700;font-size:13px;transition:flex .45s ease;cursor:pointer}
+.ufcard.on{flex:2.2;background:var(--navy);color:#fff}
+.ulink{color:var(--navy);text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) left bottom/0% 2px no-repeat;transition:background-size .3s ease;padding-bottom:3px}
+.ulink:hover{background-size:100% 2px}
+.wswap{display:inline-block;height:1.35em;overflow:hidden;vertical-align:bottom;color:var(--accent)}
+.wswap-in{display:flex;flex-direction:column;animation:kWswap 5.4s ease infinite}
+.wswap-in i{font-style:normal;height:1.35em;line-height:1.35em}
+@keyframes kWswap{0%,22%{transform:none}33%,55%{transform:translateY(-1.35em)}66%,88%{transform:translateY(-2.7em)}100%{transform:translateY(-4.05em)}}
+.readingsweep{background:linear-gradient(90deg,rgba(200,67,43,.16),rgba(200,67,43,.16)) left/0% 100% no-repeat;animation:kRead 3.4s linear infinite;padding:2px 4px;border-radius:6px}
+@keyframes kRead{0%{background-size:0% 100%}80%,100%{background-size:100% 100%}}
+/* 사장님 상황 효과 데모 */
+.ba-wrap{position:relative;width:230px;height:104px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.ba-after,.ba-before{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.ba-after{background:#FBE9E2;color:var(--accent)}
+.ba-before{background:#EAF0F8;color:var(--navy);clip-path:inset(0 50% 0 0)}
+.ba-range{position:absolute;inset:auto 0 6px 0;width:100%;accent-color:var(--accent);cursor:ew-resize}
+.pinwrap{position:relative;text-align:center;height:110px}
+.pin{width:22px;height:22px;background:var(--accent);border-radius:50% 50% 50% 0;transform:rotate(-45deg);margin:26px auto 0;animation:kPin 2.6s ease infinite}
+.pinshadow{width:34px;height:7px;background:rgba(18,40,75,.18);border-radius:50%;margin:8px auto 2px;animation:kPinSh 2.6s ease infinite}
+.pinwrap span{font-size:12.5px;font-weight:700;color:var(--navy)}
+@keyframes kPin{0%{transform:rotate(-45deg) translate(18px,-34px);opacity:0}30%{opacity:1}42%{transform:rotate(-45deg) translate(0,3px)}52%,85%{transform:rotate(-45deg)}100%{opacity:0}}
+@keyframes kPinSh{0%,30%{transform:scale(.4);opacity:.3}45%,85%{transform:scale(1);opacity:1}100%{opacity:0}}
+.stamp{border:2.5px solid var(--accent);color:var(--accent);font-weight:800;font-size:17px;padding:12px 20px;border-radius:10px;animation:kStamp 2.8s ease infinite;background:#fff}
+@keyframes kStamp{0%{transform:scale(1.4) rotate(2deg);opacity:0}18%{transform:scale(1) rotate(-4deg);opacity:1}80%{opacity:1}100%{opacity:0}}
+.coupon{display:flex;border:1.5px dashed #C9A86A;border-radius:10px;overflow:hidden;background:#FFF9EC;cursor:pointer}
+.cp-main{padding:16px 18px;font-weight:700}
+.cp-stub{padding:16px 12px;border-left:1.5px dashed #C9A86A;color:#7A5A20;font-weight:700;transition:transform .3s ease;transform-origin:left center}
+.coupon:hover .cp-stub,.coupon:active .cp-stub{transform:rotate(-7deg) translateY(-3px)}
+.openbadge{display:inline-flex;align-items:center;gap:7px;background:#E7F5EC;color:#177245;border:1px solid #BFE3CF;border-radius:9px;padding:7px 14px;font-size:15px;animation:kOpen 2.8s ease infinite}
+.openbadge i{width:8px;height:8px;border-radius:50%;background:#22A35C;animation:kDot 2s ease infinite}
+@keyframes kOpen{0%{transform:rotateX(80deg);opacity:0}25%,85%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes kDot{0%,100%{opacity:1}50%{opacity:.35}}
+.seats{text-align:center}
+.seatdots i{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--accent);margin:0 3px}
+.seatdots i.off{background:#E3DCCB}
+.seatlabel{display:block;margin-top:7px;color:var(--muted);font-size:12px}
+.chatbtn{animation:kChat 3.4s ease infinite}
+@keyframes kChat{0%{opacity:0;transform:translateY(18px)}18%{opacity:1;transform:none}62%{transform:none}68%{transform:rotate(-2deg)}74%{transform:rotate(2deg)}80%,100%{transform:none}}
+.flywrap{position:relative;width:240px;height:96px}
+.flythumb{position:absolute;left:8px;bottom:16px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 13px;font-weight:700;font-size:13px;animation:kFly 3s ease infinite}
+.flycart{position:absolute;right:8px;top:14px;background:var(--navy);color:#fff;border-radius:9px;padding:8px 12px;font-size:12.5px;font-weight:700}
+.cartcount{background:var(--accent);border-radius:50%;padding:1px 6px;margin-left:3px}
+@keyframes kFly{0%,15%{transform:none;opacity:1}45%{transform:translate(120px,-46px) scale(.55);opacity:.9}60%,85%{transform:translate(168px,-52px) scale(.3);opacity:0}100%{transform:none;opacity:0}}
+.type-demo{min-height:1.4em}
+.type-demo::after{content:"|";color:var(--accent);animation:kDot 1s steps(1) infinite}
+.skel{width:200px}
+.skel i{display:block;height:16px;border-radius:6px;background:linear-gradient(90deg,#E9E2D2 25%,#F6F0E0 50%,#E9E2D2 75%);background-size:200% 100%;margin-bottom:9px;animation:kSkel 1.4s linear infinite}
+.skel i:first-child{height:44px}
+@keyframes kSkel{from{background-position:200% 0}to{background-position:-200% 0}}
+.acc{width:250px;text-align:left}
+.acc-q{width:100%;display:flex;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:6px}
+.acc-q span{transition:transform .3s ease}
+.acc-q.on span{transform:rotate(180deg)}
+.acc-a{max-height:0;overflow:hidden;transition:max-height .3s ease;font-size:12.5px;color:var(--muted);padding:0 12px}
+.acc-a.on{max-height:60px;padding-bottom:9px}
+.toastdemo{background:var(--navy);color:#fff;border-radius:10px;padding:11px 18px;font-weight:700;font-size:13.5px;animation:kToast 3.2s ease infinite}
+@keyframes kToast{0%{opacity:0;transform:translateY(16px)}18%,75%{opacity:1;transform:none}92%,100%{opacity:0}}
+.scrollhint{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px}
+.hintarrow{color:var(--accent);font-size:22px;animation:kHint 1.4s ease infinite}
+@keyframes kHint{0%,100%{transform:none}50%{transform:translateY(6px)}}
+.stars{text-align:center}
+.stars small{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+.starfill i{font-style:normal;font-size:24px;color:#E3DCCB}
+.starfill i.on{color:#E8A33D}
+.menutabs{position:relative;display:flex;gap:22px;padding-bottom:7px}
+.mtab{font-weight:700;font-size:15px;cursor:pointer;color:var(--muted)}
+.mtab.on{color:var(--navy)}
+.mtab-bar{position:absolute;bottom:0;height:3px;background:var(--accent);border-radius:2px;transition:left .3s ease,width .3s ease}
+/* 조합 만들기 */
+.builder{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:26px 0}
+.builder h2{margin:0 0 6px;font-size:21px}
+.builder p{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.builder .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.builder select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff;margin-bottom:10px}
+.builder textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;line-height:1.6;background:#FBF8F1}
+.builder .stage2{height:150px;background:#FBF8F1;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.builder .go{margin-top:10px;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer}
+.note-box{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 18px;margin:22px 0;font-size:13.5px;color:#3A4656}
+.faq{padding:10px 0 30px}
+.faq h2{font-size:21px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+.faq-item h3{margin:0 0 6px;font-size:15.5px}
+.faq-item p{margin:0;color:var(--muted);font-size:13.5px}
+footer.site{background:var(--navy);color:#D6E0EF;padding:30px 0 36px;font-size:13.5px;margin-top:20px}
+footer.site a{color:#fff}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:11px 18px;border-radius:11px;font-size:13.5px;opacity:0;pointer-events:none;transition:.3s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:760px){.hero h1{font-size:26px}.builder .cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fx-stage *,.stage2 *{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="./">모션딕<small>MotionDict</small></a>
+<nav class="site"><a href="https://github.com/DestinyKim/motion-prompt-dict">GitHub 저장소</a><a href="https://github.com/DestinyKim/motion-prompt-dict/blob/main/CONTRIBUTING.md">효과 추가하기</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="kicker">모션딕 · MotionDict</div>
+<h1>사장님 홈페이지에 맞는 움직임을<br>상황별로 골라 복사하세요</h1>
+<p>모션 효과 47종을 첫인상·가격·혜택·예약·문의·후기·신뢰·메뉴·상품·안내·이동, 여섯 가지 사장님 홈페이지 상황으로 나눠 보여드립니다. 위쪽 상황 버튼으로 지금 만드는 화면에 맞는 효과만 골라 보고, 카드의 프롬프트를 복사해 Claude Code 같은 AI 코딩 도구나 영상 제작 도구에 붙여넣으면 됩니다. 비포애프터 슬라이더, 남은 자리, 영업중 배지처럼 소상공인 홈페이지에서 바로 쓰는 효과도 함께 들어 있습니다. 모션은 예약 버튼·가격 카드처럼 행동이 일어나는 곳에만 쓰는 것이 좋습니다.</p>
+</section>
+<div class="toolbar"><div class="row">
+<input class="search" id="q" type="search" placeholder="효과 이름이나 상황으로 찾기 (예: 예약, 가격, 후기)" aria-label="모션 효과 검색">
+</div><div class="row" style="margin-top:8px">
+<button type="button" class="cat-btn scen-btn on" data-scen="전체 상황">전체 상황</button><button type="button" class="cat-btn scen-btn" data-scen="첫인상">첫인상</button><button type="button" class="cat-btn scen-btn" data-scen="가격·혜택">가격·혜택</button><button type="button" class="cat-btn scen-btn" data-scen="예약·문의">예약·문의</button><button type="button" class="cat-btn scen-btn" data-scen="후기·신뢰">후기·신뢰</button><button type="button" class="cat-btn scen-btn" data-scen="메뉴·상품">메뉴·상품</button><button type="button" class="cat-btn scen-btn" data-scen="안내·이동">안내·이동</button>
+</div><div class="row" style="margin-top:8px">
+<button type="button" class="cat-btn on" data-cat="전체">전체 움직임</button><button type="button" class="cat-btn" data-cat="등장">등장</button><button type="button" class="cat-btn" data-cat="퇴장">퇴장</button><button type="button" class="cat-btn" data-cat="강조">강조</button><button type="button" class="cat-btn" data-cat="스크롤">스크롤</button><button type="button" class="cat-btn" data-cat="호버·클릭">호버·클릭</button><button type="button" class="cat-btn" data-cat="숫자·텍스트">숫자·텍스트</button>
+<button type="button" class="cat-btn" data-cat="즐겨찾기">즐겨찾기</button>
+</div><div class="count-note" id="countNote"></div></div>
+<div class="grid" id="grid">
+    <article class="fx-card" data-cat="등장" data-id="letters" data-scenarios="첫인상" data-search="글자 하나씩 Stagger Letters 짧은 제목을 한 글자씩 읽히게 할 때 첫인상 공통">
+      <div class="fx-stage fx-letters"><p class="demo-text letters-demo">예약은 여기서</p></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>글자 하나씩</h3><span class="fx-eng">Stagger Letters</span>
+        <button type="button" class="fav-btn" data-fav="letters" aria-label="글자 하나씩 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">짧은 제목을 한 글자씩 읽히게 할 때</p>
+        <p class="fx-meta">상황 첫인상 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 글자 하나씩 (Stagger Letters)] 제목을 한 글자씩 0.04초 간격으로 아래에서 떠오르며 나타나게 해줘. 긴 문장에는 쓰지 말고 짧은 제목에만 적용해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 글자 크기를 차례로 키워 리듬을 만듭니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="letters">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="letters">English</button>
+          <button type="button" class="replay-btn" data-replay="letters">다시 재생</button><button type="button" class="img-btn" data-imgcopy="letters">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="letters+line-draw">글자 하나씩 + 선 그어지기</button><button type="button" class="pair-chip" data-pair="letters+fade-in">글자 하나씩 + 페이드 인</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="숫자·텍스트" data-id="letter-decode" data-scenarios="첫인상" data-search="글자 해독 Letter Decode 제목이 글자가 섞이다 정해지는 느낌일 때 첫인상 공통">
+      <div class="fx-stage fx-letter-decode"><p class="demo-text decode-demo" data-text="예약 오픈">예약 오픈</p></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>글자 해독</h3><span class="fx-eng">Letter Decode</span>
+        <button type="button" class="fav-btn" data-fav="letter-decode" aria-label="글자 해독 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">제목이 글자가 섞이다 정해지는 느낌일 때</p>
+        <p class="fx-meta">상황 첫인상 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 글자 해독 (Letter Decode)] 제목 글자가 무작위 문자로 섞이다가 왼쪽부터 차례로 원래 글자로 정해지게 해줘. 전체 0.8초로 짧게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 글자 일부를 흐리게 해 해독되는 느낌을 냅니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="letter-decode">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="letter-decode">English</button>
+          <button type="button" class="replay-btn" data-replay="letter-decode">다시 재생</button><button type="button" class="img-btn" data-imgcopy="letter-decode">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="letter-decode+word-swap">글자 해독 + 단어 갈아끼우기</button><button type="button" class="pair-chip" data-pair="letter-decode+letters">글자 해독 + 글자 하나씩</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="숫자·텍스트" data-id="word-swap" data-scenarios="첫인상" data-search="단어 갈아끼우기 Word Swap 제목 속 단어만 바뀌며 여러 말을 전할 때 첫인상 미용·뷰티 음식점·카페">
+      <div class="fx-stage fx-word-swap"><p class="demo-text">오늘은 <span class="wswap"><span class="wswap-in"><i>미용</i><i>네일</i><i>케어</i><i>미용</i></span></span> 하는 날</p></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>단어 갈아끼우기</h3><span class="fx-eng">Word Swap</span>
+        <button type="button" class="fav-btn" data-fav="word-swap" aria-label="단어 갈아끼우기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">제목 속 단어만 바뀌며 여러 말을 전할 때</p>
+        <p class="fx-meta">상황 첫인상 · 어울리는 업종 미용·뷰티, 음식점·카페</p>
+        <p class="fx-prompt">[모션: 단어 갈아끼우기 (Word Swap)] 제목 속 한 단어가 위로 굴러가며 다음 단어로 바뀌게 해줘. 단어마다 1.8초씩 보여주고 세 개까지만 돌려줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 단어 하나만 강조색으로 바꿔 같은 역할을 합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="word-swap">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="word-swap">English</button>
+          <button type="button" class="replay-btn" data-replay="word-swap">다시 재생</button><button type="button" class="img-btn" data-imgcopy="word-swap">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="word-swap+letter-decode">단어 갈아끼우기 + 글자 해독</button><button type="button" class="pair-chip" data-pair="word-swap+letters">단어 갈아끼우기 + 글자 하나씩</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="강조" data-id="wave" data-scenarios="첫인상" data-search="물결 흔들기 Wave 제목 글자가 물결처럼 움직일 때 첫인상 음식점·카페 미용·뷰티">
+      <div class="fx-stage fx-wave"><p class="demo-text wave-demo">어서 오세요</p></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>물결 흔들기</h3><span class="fx-eng">Wave</span>
+        <button type="button" class="fav-btn" data-fav="wave" aria-label="물결 흔들기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">제목 글자가 물결처럼 움직일 때</p>
+        <p class="fx-meta">상황 첫인상 · 어울리는 업종 음식점·카페, 미용·뷰티</p>
+        <p class="fx-prompt">[모션: 물결 흔들기 (Wave)] 제목 글자들이 왼쪽부터 차례로 6px씩 올랐다 내려오는 물결 움직임을 1.2초 동안 한 번 재생하게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 글자 높낮이를 물결처럼 어긋나게 배치합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="wave">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="wave">English</button>
+          <button type="button" class="replay-btn" data-replay="wave">다시 재생</button><button type="button" class="img-btn" data-imgcopy="wave">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="wave+letters">물결 흔들기 + 글자 하나씩</button><button type="button" class="pair-chip" data-pair="wave+bounce">물결 흔들기 + 통통 튀기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="등장" data-id="line-draw" data-scenarios="첫인상" data-search="선 그어지기 Line Draw 제목 아래 강조선이 그어질 때 첫인상 공통">
+      <div class="fx-stage fx-line-draw"><p class="demo-text lined">첫 방문 혜택<span class="drawline"></span></p></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>선 그어지기</h3><span class="fx-eng">Line Draw</span>
+        <button type="button" class="fav-btn" data-fav="line-draw" aria-label="선 그어지기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">제목 아래 강조선이 그어질 때</p>
+        <p class="fx-meta">상황 첫인상 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 선 그어지기 (Line Draw)] 제목 아래 가로선이 왼쪽에서 오른쪽으로 0.6초 동안 그어지게 해줘. 선 굵기는 3px, 색은 브랜드 강조색으로 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 제목 아래 강조선을 직접 그어 넣습니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="line-draw">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="line-draw">English</button>
+          <button type="button" class="replay-btn" data-replay="line-draw">다시 재생</button><button type="button" class="img-btn" data-imgcopy="line-draw">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="line-draw+letters">선 그어지기 + 글자 하나씩</button><button type="button" class="pair-chip" data-pair="line-draw+rise-up">선 그어지기 + 아래서 떠오르기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="스크롤" data-id="reveal" data-scenarios="첫인상" data-search="스크롤 리빌 Reveal on Scroll 스크롤할 때 섹션이 차례로 나타날 때 첫인상 공통">
+      <div class="fx-stage fx-reveal"><div class="demo-card"><b>첫 방문 혜택</b><span>상담 후 가격 안내</span></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>스크롤 리빌</h3><span class="fx-eng">Reveal on Scroll</span>
+        <button type="button" class="fav-btn" data-fav="reveal" aria-label="스크롤 리빌 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">스크롤할 때 섹션이 차례로 나타날 때</p>
+        <p class="fx-meta">상황 첫인상 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 스크롤 리빌 (Reveal on Scroll)] 요소가 화면에 들어오는 순간 아래 20px에서 떠오르며 나타나게 해줘. 한 번 나타난 뒤에는 다시 숨기지 말아줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 위에서 아래로 읽히는 순서 배치가 같은 역할을 합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="reveal">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="reveal">English</button>
+          <button type="button" class="replay-btn" data-replay="reveal">다시 재생</button><button type="button" class="img-btn" data-imgcopy="reveal">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="reveal+parallax">스크롤 리빌 + 시차 이동</button><button type="button" class="pair-chip" data-pair="reveal+rise-up">스크롤 리빌 + 아래서 떠오르기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="스크롤" data-id="scroll-hint" data-scenarios="첫인상" data-search="스크롤 힌트 Scroll Hint 아래에 내용이 더 있음을 알려줄 때 첫인상 공통">
+      <div class="fx-stage fx-scroll-hint"><p class="demo-text scrollhint">아래로<span class="hintarrow">⌄</span></p></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>스크롤 힌트</h3><span class="fx-eng">Scroll Hint</span>
+        <button type="button" class="fav-btn" data-fav="scroll-hint" aria-label="스크롤 힌트 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">아래에 내용이 더 있음을 알려줄 때</p>
+        <p class="fx-meta">상황 첫인상 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 스크롤 힌트 (Scroll Hint)] 첫 화면 아래쪽에 화살표가 1.4초 간격으로 위아래로 움직이며 스크롤을 안내하게 해줘. 사용자가 스크롤을 시작하면 힌트는 사라지게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 첫 화면 아래에 화살표와 '아래로' 문구를 함께 둡니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="scroll-hint">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="scroll-hint">English</button>
+          <button type="button" class="replay-btn" data-replay="scroll-hint">다시 재생</button><button type="button" class="img-btn" data-imgcopy="scroll-hint">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="scroll-hint+bounce">스크롤 힌트 + 통통 튀기</button><button type="button" class="pair-chip" data-pair="scroll-hint+fade-out">스크롤 힌트 + 페이드 아웃</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="스크롤" data-id="parallax" data-scenarios="첫인상" data-search="시차 이동 Parallax 배경 사진과 문구가 다른 속도로 움직일 때 첫인상 음식점·카페 미용·뷰티">
+      <div class="fx-stage fx-parallax"><div class="parabox"><div class="para-bg"></div><span>배경은 느리게</span></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>시차 이동</h3><span class="fx-eng">Parallax</span>
+        <button type="button" class="fav-btn" data-fav="parallax" aria-label="시차 이동 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">배경 사진과 문구가 다른 속도로 움직일 때</p>
+        <p class="fx-meta">상황 첫인상 · 어울리는 업종 음식점·카페, 미용·뷰티</p>
+        <p class="fx-prompt">[모션: 시차 이동 (Parallax)] 스크롤할 때 배경 이미지는 문구보다 느리게 움직이게 해줘. 속도 차이는 작게 해서 어지럽지 않게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 배경과 앞 요소를 겹쳐 깊이감을 만듭니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="parallax">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="parallax">English</button>
+          <button type="button" class="replay-btn" data-replay="parallax">다시 재생</button><button type="button" class="img-btn" data-imgcopy="parallax">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="parallax+reveal">시차 이동 + 스크롤 리빌</button><button type="button" class="pair-chip" data-pair="parallax+marquee">시차 이동 + 마퀴 흐름</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="등장" data-id="rise-up" data-scenarios="첫인상" data-search="아래서 떠오르기 Rise Up 히어로 문구와 카드가 차례로 올라올 때 첫인상 공통">
+      <div class="fx-stage fx-rise-up"><div class="demo-card"><b>첫 방문 혜택</b><span>상담 후 가격 안내</span></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>아래서 떠오르기</h3><span class="fx-eng">Rise Up</span>
+        <button type="button" class="fav-btn" data-fav="rise-up" aria-label="아래서 떠오르기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">히어로 문구와 카드가 차례로 올라올 때</p>
+        <p class="fx-meta">상황 첫인상 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 아래서 떠오르기 (Rise Up)] 요소가 아래 24px 지점에서 제자리로 0.6초 동안 ease-out으로 떠오르며 나타나게 해줘. 여러 개면 0.08초 간격으로 차례로 재생해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 제목을 아래쪽에 두고 위쪽 여백을 비워 상승감을 만듭니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="rise-up">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="rise-up">English</button>
+          <button type="button" class="replay-btn" data-replay="rise-up">다시 재생</button><button type="button" class="img-btn" data-imgcopy="rise-up">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="rise-up+shine">아래서 떠오르기 + 반짝임 지나가기</button><button type="button" class="pair-chip" data-pair="rise-up+fade-in">아래서 떠오르기 + 페이드 인</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="숫자·텍스트" data-id="typewriter" data-scenarios="첫인상" data-search="타이핑 Typewriter 히어로 문구를 한 글자씩 써 내려가는 느낌으로 보여줄 때 첫인상 공통">
+      <div class="fx-stage fx-typewriter"><p class="demo-text type-demo" data-text="예약은 여기서"></p></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>타이핑</h3><span class="fx-eng">Typewriter</span>
+        <button type="button" class="fav-btn" data-fav="typewriter" aria-label="타이핑 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">히어로 문구를 한 글자씩 써 내려가는 느낌으로 보여줄 때</p>
+        <p class="fx-meta">상황 첫인상 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 타이핑 (Typewriter)] 제목이 한 글자씩 0.06초 간격으로 써지고 끝에 커서가 깜빡이게 해줘. 다 쓰면 커서는 2초 뒤 사라지게 하고, 긴 문장에는 쓰지 말아줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 제목 끝 커서 막대를 그려 써 내려가는 느낌을 냅니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="typewriter">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="typewriter">English</button>
+          <button type="button" class="replay-btn" data-replay="typewriter">다시 재생</button><button type="button" class="img-btn" data-imgcopy="typewriter">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="typewriter+letters">타이핑 + 글자 하나씩</button><button type="button" class="pair-chip" data-pair="typewriter+line-draw">타이핑 + 선 그어지기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="등장" data-id="fade-in" data-scenarios="첫인상" data-search="페이드 인 Fade In 섹션 제목이나 문장이 조용히 나타날 때 첫인상 공통">
+      <div class="fx-stage fx-fade-in"><p class="demo-text">예약은 여기서</p></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>페이드 인</h3><span class="fx-eng">Fade In</span>
+        <button type="button" class="fav-btn" data-fav="fade-in" aria-label="페이드 인 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">섹션 제목이나 문장이 조용히 나타날 때</p>
+        <p class="fx-meta">상황 첫인상 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 페이드 인 (Fade In)] 요소가 투명도 0에서 1로 0.6초 동안 부드럽게 나타나게 해줘. 움직임은 없이 투명도만 바꿔줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 밝고 또렷한 제목 대비로 같은 느낌을 냅니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="fade-in">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="fade-in">English</button>
+          <button type="button" class="replay-btn" data-replay="fade-in">다시 재생</button><button type="button" class="img-btn" data-imgcopy="fade-in">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="fade-in+rise-up">페이드 인 + 아래서 떠오르기</button><button type="button" class="pair-chip" data-pair="fade-in+blur-in">페이드 인 + 흐림 풀리기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="등장" data-id="blur-in" data-scenarios="첫인상" data-search="흐림 풀리기 Blur In 사진 위에 문구가 또렷해지며 나타날 때 첫인상 미용·뷰티 음식점·카페">
+      <div class="fx-stage fx-blur-in"><p class="demo-text">예약은 여기서</p></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>흐림 풀리기</h3><span class="fx-eng">Blur In</span>
+        <button type="button" class="fav-btn" data-fav="blur-in" aria-label="흐림 풀리기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">사진 위에 문구가 또렷해지며 나타날 때</p>
+        <p class="fx-meta">상황 첫인상 · 어울리는 업종 미용·뷰티, 음식점·카페</p>
+        <p class="fx-prompt">[모션: 흐림 풀리기 (Blur In)] 요소가 흐릿한 상태(blur 8px)에서 또렷해지며 0.7초 동안 나타나게 해줘. 투명도도 함께 올려줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 배경을 흐리게 하고 제목만 또렷하게 해 같은 효과를 냅니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="blur-in">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="blur-in">English</button>
+          <button type="button" class="replay-btn" data-replay="blur-in">다시 재생</button><button type="button" class="img-btn" data-imgcopy="blur-in">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="blur-in+fade-in">흐림 풀리기 + 페이드 인</button><button type="button" class="pair-chip" data-pair="blur-in+rise-up">흐림 풀리기 + 아래서 떠오르기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="강조" data-id="price-stamp" data-scenarios="가격·혜택" data-search="가격 스탬프 Price Stamp 할인 가격이나 혜택을 도장처럼 찍어 보여줄 때 가격·혜택 쇼핑·판매 음식점·카페">
+      <div class="fx-stage fx-price-stamp"><div class="stamp">첫 방문 20% 할인</div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>가격 스탬프</h3><span class="fx-eng">Price Stamp</span>
+        <button type="button" class="fav-btn" data-fav="price-stamp" aria-label="가격 스탬프 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">할인 가격이나 혜택을 도장처럼 찍어 보여줄 때</p>
+        <p class="fx-meta">상황 가격·혜택 · 어울리는 업종 쇼핑·판매, 음식점·카페</p>
+        <p class="fx-prompt">[모션: 가격 스탬프 (Price Stamp)] 가격 배지가 도장처럼 1.4배 크기에서 1배로 찍히며 -4도 기울어지게 해줘. 찍히는 순간 0.25초, 이후에는 가만히 있게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 가격 숫자를 기울인 배지 안에 넣어 찍힌 느낌을 냅니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="price-stamp">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="price-stamp">English</button>
+          <button type="button" class="replay-btn" data-replay="price-stamp">다시 재생</button><button type="button" class="img-btn" data-imgcopy="price-stamp">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="price-stamp+scale-in">가격 스탬프 + 확대 등장</button><button type="button" class="pair-chip" data-pair="price-stamp+shine">가격 스탬프 + 반짝임 지나가기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="강조" data-id="shine" data-scenarios="가격·혜택" data-search="반짝임 지나가기 Shine Sweep 가격표나 대표 상품을 돋보이게 할 때 가격·혜택 쇼핑·판매 미용·뷰티">
+      <div class="fx-stage fx-shine"><div class="demo-card"><b>첫 방문 혜택</b><span>상담 후 가격 안내</span></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>반짝임 지나가기</h3><span class="fx-eng">Shine Sweep</span>
+        <button type="button" class="fav-btn" data-fav="shine" aria-label="반짝임 지나가기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">가격표나 대표 상품을 돋보이게 할 때</p>
+        <p class="fx-meta">상황 가격·혜택 · 어울리는 업종 쇼핑·판매, 미용·뷰티</p>
+        <p class="fx-prompt">[모션: 반짝임 지나가기 (Shine Sweep)] 카드 위로 빛줄기가 왼쪽에서 오른쪽으로 0.9초 동안 한 번 지나가게 해줘. 글자가 가려지지 않게 빛은 옅게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 대각선 빛 그라데이션을 옅게 얹어 반짝임을 표현합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="shine">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="shine">English</button>
+          <button type="button" class="replay-btn" data-replay="shine">다시 재생</button><button type="button" class="img-btn" data-imgcopy="shine">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="shine+rise-up">반짝임 지나가기 + 아래서 떠오르기</button><button type="button" class="pair-chip" data-pair="shine+scale-in">반짝임 지나가기 + 확대 등장</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="호버·클릭" data-id="flip" data-scenarios="가격·혜택" data-search="카드 뒤집기 Flip Card 카드 앞뒤로 정보를 나눠 보여줄 때 가격·혜택 쇼핑·판매 학원·교육">
+      <div class="fx-stage fx-flip"><div class="flipcard"><div class="flip-in"><div class="flip-f">앞면<br><small>눌러보세요</small></div><div class="flip-b">뒷면<br><small>가격 안내</small></div></div></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>카드 뒤집기</h3><span class="fx-eng">Flip Card</span>
+        <button type="button" class="fav-btn" data-fav="flip" aria-label="카드 뒤집기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">카드 앞뒤로 정보를 나눠 보여줄 때</p>
+        <p class="fx-meta">상황 가격·혜택 · 어울리는 업종 쇼핑·판매, 학원·교육</p>
+        <p class="fx-prompt">[모션: 카드 뒤집기 (Flip Card)] 카드에 마우스를 올리거나 누르면 가로축으로 뒤집혀 뒷면 내용이 보이게 해줘. 뒤집기는 0.6초로 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 앞뒤를 나란히 보여주는 2단 카드로 표현합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="flip">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="flip">English</button>
+          <button type="button" class="replay-btn" data-replay="flip">다시 재생</button><button type="button" class="img-btn" data-imgcopy="flip">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="flip+unfold-card">카드 뒤집기 + 펼침 카드</button><button type="button" class="pair-chip" data-pair="flip+shine">카드 뒤집기 + 반짝임 지나가기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="강조" data-id="coupon-tear" data-scenarios="가격·혜택" data-search="쿠폰 뜯기 Coupon Tear 쿠폰 혜택을 뜯어 쓰는 느낌으로 보여줄 때 가격·혜택 쇼핑·판매 음식점·카페">
+      <div class="fx-stage fx-coupon-tear"><div class="coupon"><span class="cp-main">첫 방문 쿠폰</span><span class="cp-stub">뜯기</span></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>쿠폰 뜯기</h3><span class="fx-eng">Coupon Tear</span>
+        <button type="button" class="fav-btn" data-fav="coupon-tear" aria-label="쿠폰 뜯기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">쿠폰 혜택을 뜯어 쓰는 느낌으로 보여줄 때</p>
+        <p class="fx-meta">상황 가격·혜택 · 어울리는 업종 쇼핑·판매, 음식점·카페</p>
+        <p class="fx-prompt">[모션: 쿠폰 뜯기 (Coupon Tear)] 쿠폰 카드 오른쪽 절취선이 점선으로 보이고, 누르면 쿠폰 조각이 살짝 들리며 뜯기는 느낌으로 기울어지게 해줘. 실제 쿠폰 코드 복사는 따로 버튼으로 분리해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 절취선 점선과 가위 표시로 뜯는 느낌을 냅니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="coupon-tear">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="coupon-tear">English</button>
+          <button type="button" class="replay-btn" data-replay="coupon-tear">다시 재생</button><button type="button" class="img-btn" data-imgcopy="coupon-tear">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="coupon-tear+tilt">쿠폰 뜯기 + 기울어 강조</button><button type="button" class="pair-chip" data-pair="coupon-tear+press">쿠폰 뜯기 + 눌림 효과</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="호버·클릭" data-id="unfold-card" data-scenarios="가격·혜택" data-search="펼침 카드 Unfold Card 여러 카드 중 하나를 크게 보여줄 때 가격·혜택 공통">
+      <div class="fx-stage fx-unfold-card"><div class="unfoldrow"><div class="ufcard on">기본</div><div class="ufcard">확장</div><div class="ufcard">프리미엄</div></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>펼침 카드</h3><span class="fx-eng">Unfold Card</span>
+        <button type="button" class="fav-btn" data-fav="unfold-card" aria-label="펼침 카드 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">여러 카드 중 하나를 크게 보여줄 때</p>
+        <p class="fx-meta">상황 가격·혜택 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 펼침 카드 (Unfold Card)] 카드를 누르면 그 카드만 넓어지며 자세한 내용이 펼쳐지게 해줘. 나머지 카드는 좁아지되 사라지지 않게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 핵심 카드만 크게 키운 비대칭 배치로 표현합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="unfold-card">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="unfold-card">English</button>
+          <button type="button" class="replay-btn" data-replay="unfold-card">다시 재생</button><button type="button" class="img-btn" data-imgcopy="unfold-card">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="unfold-card+tilt">펼침 카드 + 기울어 강조</button><button type="button" class="pair-chip" data-pair="unfold-card+flip">펼침 카드 + 카드 뒤집기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="등장" data-id="scale-in" data-scenarios="가격·혜택" data-search="확대 등장 Scale In 버튼이나 가격표가 주목받으며 나타날 때 가격·혜택 공통">
+      <div class="fx-stage fx-scale-in"><button class="demo-btn" type="button">예약하기</button></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>확대 등장</h3><span class="fx-eng">Scale In</span>
+        <button type="button" class="fav-btn" data-fav="scale-in" aria-label="확대 등장 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">버튼이나 가격표가 주목받으며 나타날 때</p>
+        <p class="fx-meta">상황 가격·혜택 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 확대 등장 (Scale In)] 요소가 0.85배 크기에서 1배로 0.45초 동안 커지며 나타나게 해줘. 중심을 기준으로 커지게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 핵심 요소를 크게 키워 주목도를 만듭니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="scale-in">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="scale-in">English</button>
+          <button type="button" class="replay-btn" data-replay="scale-in">다시 재생</button><button type="button" class="img-btn" data-imgcopy="scale-in">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="scale-in+pulse">확대 등장 + 맥박 뛰기</button><button type="button" class="pair-chip" data-pair="scale-in+shine">확대 등장 + 반짝임 지나가기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="등장" data-id="rotate-in" data-scenarios="가격·혜택" data-search="회전 등장 Rotate In 스티커나 배지처럼 가벼운 요소가 나타날 때 가격·혜택 쇼핑·판매">
+      <div class="fx-stage fx-rotate-in"><div class="demo-card"><b>첫 방문 혜택</b><span>상담 후 가격 안내</span></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>회전 등장</h3><span class="fx-eng">Rotate In</span>
+        <button type="button" class="fav-btn" data-fav="rotate-in" aria-label="회전 등장 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">스티커나 배지처럼 가벼운 요소가 나타날 때</p>
+        <p class="fx-meta">상황 가격·혜택 · 어울리는 업종 쇼핑·판매</p>
+        <p class="fx-prompt">[모션: 회전 등장 (Rotate In)] 요소가 -6도 기울어진 상태에서 0도로 돌아오며 0.5초 동안 나타나게 해줘. 과하게 돌지 않게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 스티커 요소를 살짝 기울여 붙인 느낌을 냅니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="rotate-in">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="rotate-in">English</button>
+          <button type="button" class="replay-btn" data-replay="rotate-in">다시 재생</button><button type="button" class="img-btn" data-imgcopy="rotate-in">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="rotate-in+bounce">회전 등장 + 통통 튀기</button><button type="button" class="pair-chip" data-pair="rotate-in+scale-in">회전 등장 + 확대 등장</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="호버·클릭" data-id="pull-button" data-scenarios="예약·문의" data-search="끌어당기는 버튼 Pull Button 메인 버튼이 마우스를 끌어당기듯 움직일 때 예약·문의 공통">
+      <div class="fx-stage fx-pull-button"><button class="demo-btn" type="button">예약하기</button></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>끌어당기는 버튼</h3><span class="fx-eng">Pull Button</span>
+        <button type="button" class="fav-btn" data-fav="pull-button" aria-label="끌어당기는 버튼 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">메인 버튼이 마우스를 끌어당기듯 움직일 때</p>
+        <p class="fx-meta">상황 예약·문의 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 끌어당기는 버튼 (Pull Button)] 버튼이 마우스 커서 방향으로 최대 6px까지 따라 움직이게 해줘. 커서가 멀어지면 제자리로 돌아오게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 버튼을 시선 중심에 두고 여백으로 끌어당깁니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="pull-button">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="pull-button">English</button>
+          <button type="button" class="replay-btn" data-replay="pull-button">다시 재생</button><button type="button" class="img-btn" data-imgcopy="pull-button">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="pull-button+press">끌어당기는 버튼 + 눌림 효과</button><button type="button" class="pair-chip" data-pair="pull-button+pulse">끌어당기는 버튼 + 맥박 뛰기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="숫자·텍스트" data-id="seats-left" data-scenarios="예약·문의" data-search="남은 자리 Seats Left 예약 가능한 자리가 얼마 안 남았음을 보여줄 때 예약·문의 미용·뷰티 학원·교육">
+      <div class="fx-stage fx-seats-left"><div class="seats"><span class="seatdots"></span><small class="seatlabel">남은 자리</small></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>남은 자리</h3><span class="fx-eng">Seats Left</span>
+        <button type="button" class="fav-btn" data-fav="seats-left" aria-label="남은 자리 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">예약 가능한 자리가 얼마 안 남았음을 보여줄 때</p>
+        <p class="fx-meta">상황 예약·문의 · 어울리는 업종 미용·뷰티, 학원·교육</p>
+        <p class="fx-prompt">[모션: 남은 자리 (Seats Left)] 남은 자리를 점 5개 중 채워진 점으로 보여주고, 예약이 차면 점이 하나씩 꺼지게 해줘. 실제 남은 자리 수와 다르게 표시하지 말고, 숫자가 0이면 '마감'으로 바꿔줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 '남은 자리 2' 같은 실제 숫자를 크게 표기합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="seats-left">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="seats-left">English</button>
+          <button type="button" class="replay-btn" data-replay="seats-left">다시 재생</button><button type="button" class="img-btn" data-imgcopy="seats-left">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="seats-left+count-up">남은 자리 + 숫자 카운트업</button><button type="button" class="pair-chip" data-pair="seats-left+pulse">남은 자리 + 맥박 뛰기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="호버·클릭" data-id="press" data-scenarios="예약·문의" data-search="눌림 효과 Press 버튼을 눌렀다는 느낌을 줄 때 예약·문의 공통">
+      <div class="fx-stage fx-press"><button class="demo-btn" type="button">예약하기</button></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>눌림 효과</h3><span class="fx-eng">Press</span>
+        <button type="button" class="fav-btn" data-fav="press" aria-label="눌림 효과 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">버튼을 눌렀다는 느낌을 줄 때</p>
+        <p class="fx-meta">상황 예약·문의 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 눌림 효과 (Press)] 버튼을 누르는 순간 0.97배로 살짝 줄고 그림자도 얕아지게 해줘. 떼면 원래대로 돌아오게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 눌린 그림자 표현으로 버튼 질감을 냅니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="press">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="press">English</button>
+          <button type="button" class="replay-btn" data-replay="press">다시 재생</button><button type="button" class="img-btn" data-imgcopy="press">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="press+pull-button">눌림 효과 + 끌어당기는 버튼</button><button type="button" class="pair-chip" data-pair="press+bounce">눌림 효과 + 통통 튀기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="강조" data-id="pulse" data-scenarios="예약·문의" data-search="맥박 뛰기 Pulse 예약 버튼처럼 눌러야 하는 곳을 알릴 때 예약·문의 공통">
+      <div class="fx-stage fx-pulse"><button class="demo-btn" type="button">예약하기</button></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>맥박 뛰기</h3><span class="fx-eng">Pulse</span>
+        <button type="button" class="fav-btn" data-fav="pulse" aria-label="맥박 뛰기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">예약 버튼처럼 눌러야 하는 곳을 알릴 때</p>
+        <p class="fx-meta">상황 예약·문의 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 맥박 뛰기 (Pulse)] 버튼이 1배에서 1.04배로 커졌다 돌아오기를 1.6초 간격으로 반복하게 해줘. 너무 크지 않게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 버튼 주변에 옅은 원형 강조를 넣어 눌러야 함을 알립니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="pulse">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="pulse">English</button>
+          <button type="button" class="replay-btn" data-replay="pulse">다시 재생</button><button type="button" class="img-btn" data-imgcopy="pulse">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="pulse+pull-button">맥박 뛰기 + 끌어당기는 버튼</button><button type="button" class="pair-chip" data-pair="pulse+shine">맥박 뛰기 + 반짝임 지나가기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="등장" data-id="chat-rise" data-scenarios="예약·문의" data-search="문의 버튼 떠오르기 Chat Button Rise 카카오톡·전화 문의 버튼을 화면 아래에 띄울 때 예약·문의 공통">
+      <div class="fx-stage fx-chat-rise"><button class="demo-btn chatbtn" type="button">카톡 문의하기</button></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>문의 버튼 떠오르기</h3><span class="fx-eng">Chat Button Rise</span>
+        <button type="button" class="fav-btn" data-fav="chat-rise" aria-label="문의 버튼 떠오르기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">카카오톡·전화 문의 버튼을 화면 아래에 띄울 때</p>
+        <p class="fx-meta">상황 예약·문의 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 문의 버튼 떠오르기 (Chat Button Rise)] 문의 버튼이 아래에서 떠오르며 나타나고, 3초 뒤 한 번만 살짝 흔들려 시선을 끌게 해줘. 본문을 가리지 않게 오른쪽 아래 여백을 확보하고, 반복 흔들기는 하지 말아줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 문의 버튼을 화면 아래 고정 영역에 크게 배치합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="chat-rise">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="chat-rise">English</button>
+          <button type="button" class="replay-btn" data-replay="chat-rise">다시 재생</button><button type="button" class="img-btn" data-imgcopy="chat-rise">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="chat-rise+rise-up">문의 버튼 떠오르기 + 아래서 떠오르기</button><button type="button" class="pair-chip" data-pair="chat-rise+shake">문의 버튼 떠오르기 + 흔들기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="강조" data-id="bounce" data-scenarios="예약·문의" data-search="통통 튀기 Bounce 버튼이나 아이콘에 시선을 모을 때 예약·문의 공통">
+      <div class="fx-stage fx-bounce"><button class="demo-btn" type="button">예약하기</button></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>통통 튀기</h3><span class="fx-eng">Bounce</span>
+        <button type="button" class="fav-btn" data-fav="bounce" aria-label="통통 튀기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">버튼이나 아이콘에 시선을 모을 때</p>
+        <p class="fx-meta">상황 예약·문의 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 통통 튀기 (Bounce)] 요소가 위로 8px 튀어 올랐다가 두 번 작게 튀며 멈추게 해줘. 전체 0.7초, 반복은 하지 말아줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 요소를 살짝 띄운 그림자로 통통 튀는 느낌을 냅니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="bounce">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="bounce">English</button>
+          <button type="button" class="replay-btn" data-replay="bounce">다시 재생</button><button type="button" class="img-btn" data-imgcopy="bounce">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="bounce+scale-in">통통 튀기 + 확대 등장</button><button type="button" class="pair-chip" data-pair="bounce+pulse">통통 튀기 + 맥박 뛰기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="스크롤" data-id="marquee" data-scenarios="후기·신뢰" data-search="마퀴 흐름 Marquee 후기나 키워드가 옆으로 흐를 때 후기·신뢰 공통">
+      <div class="fx-stage fx-marquee"><div class="marquee"><div class="marquee-in"><span>예약제 운영 · 1:1 전담 · 당일 예약 가능 · 주차 안내 · </span><span>예약제 운영 · 1:1 전담 · 당일 예약 가능 · 주차 안내 · </span></div></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>마퀴 흐름</h3><span class="fx-eng">Marquee</span>
+        <button type="button" class="fav-btn" data-fav="marquee" aria-label="마퀴 흐름 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">후기나 키워드가 옆으로 흐를 때</p>
+        <p class="fx-meta">상황 후기·신뢰 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 마퀴 흐름 (Marquee)] 문구 목록이 오른쪽에서 왼쪽으로 일정 속도로 계속 흐르게 해줘. 마우스를 올리면 멈추게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 문구를 반복 배치해 흐르는 느낌을 암시합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="marquee">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="marquee">English</button>
+          <button type="button" class="replay-btn" data-replay="marquee">다시 재생</button><button type="button" class="img-btn" data-imgcopy="marquee">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="marquee+parallax">마퀴 흐름 + 시차 이동</button><button type="button" class="pair-chip" data-pair="marquee+fade-in">마퀴 흐름 + 페이드 인</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="호버·클릭" data-id="before-after" data-scenarios="후기·신뢰" data-search="비포애프터 슬라이더 Before-After Slider 시술·시공 전후를 한 화면에서 비교해 보여줄 때 후기·신뢰 미용·뷰티 병원·상담">
+      <div class="fx-stage fx-before-after"><div class="ba-wrap"><div class="ba-after">후</div><div class="ba-before">전</div><input type="range" class="ba-range" min="0" max="100" value="50" aria-label="전후 비교 슬라이더"></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>비포애프터 슬라이더</h3><span class="fx-eng">Before-After Slider</span>
+        <button type="button" class="fav-btn" data-fav="before-after" aria-label="비포애프터 슬라이더 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">시술·시공 전후를 한 화면에서 비교해 보여줄 때</p>
+        <p class="fx-meta">상황 후기·신뢰 · 어울리는 업종 미용·뷰티, 병원·상담</p>
+        <p class="fx-prompt">[모션: 비포애프터 슬라이더 (Before-After Slider)] 전후 사진 두 장을 겹치고 가운데 손잡이를 좌우로 끌면 경계가 움직이며 비교되게 해줘. 손잡이는 손가락으로 끌기 쉽게 44px 이상으로 만들고, 전·후 라벨을 양쪽에 붙여줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 전후를 나란히 붙인 2단 사진으로 표현합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="before-after">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="before-after">English</button>
+          <button type="button" class="replay-btn" data-replay="before-after">다시 재생</button><button type="button" class="img-btn" data-imgcopy="before-after">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="before-after+unfold-card">비포애프터 슬라이더 + 펼침 카드</button><button type="button" class="pair-chip" data-pair="before-after+reveal">비포애프터 슬라이더 + 스크롤 리빌</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="숫자·텍스트" data-id="count-up" data-scenarios="후기·신뢰" data-search="숫자 카운트업 Count Up 후기 수나 성과 숫자를 보여줄 때 후기·신뢰 공통">
+      <div class="fx-stage fx-count-up"><div class="demo-num"><span class="count-num" data-target="128">0</span><small>건의 후기</small></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>숫자 카운트업</h3><span class="fx-eng">Count Up</span>
+        <button type="button" class="fav-btn" data-fav="count-up" aria-label="숫자 카운트업 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">후기 수나 성과 숫자를 보여줄 때</p>
+        <p class="fx-meta">상황 후기·신뢰 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 숫자 카운트업 (Count Up)] 숫자가 0부터 목표값까지 1.2초 동안 빠르게 올라가게 해줘. 화면에 들어올 때 한 번만 재생하고, 실제 확인된 숫자만 써줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 큰 숫자와 작은 단위 표기로 성과감을 냅니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="count-up">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="count-up">English</button>
+          <button type="button" class="replay-btn" data-replay="count-up">다시 재생</button><button type="button" class="img-btn" data-imgcopy="count-up">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="count-up+pulse">숫자 카운트업 + 맥박 뛰기</button><button type="button" class="pair-chip" data-pair="count-up+reveal">숫자 카운트업 + 스크롤 리빌</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="숫자·텍스트" data-id="reading-sweep" data-scenarios="후기·신뢰" data-search="읽기 따라가기 Reading Sweep 긴 문장을 읽는 속도에 맞춰 강조할 때 후기·신뢰 공통">
+      <div class="fx-stage fx-reading-sweep"><p class="demo-text readingsweep">예약하시면 대기 없이 바로 안내해 드립니다</p></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>읽기 따라가기</h3><span class="fx-eng">Reading Sweep</span>
+        <button type="button" class="fav-btn" data-fav="reading-sweep" aria-label="읽기 따라가기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">긴 문장을 읽는 속도에 맞춰 강조할 때</p>
+        <p class="fx-meta">상황 후기·신뢰 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 읽기 따라가기 (Reading Sweep)] 문장이 읽히는 순서대로 단어에 옅은 배경 강조가 차례로 지나가게 해줘. 전체 문장을 한 번에 다 강조하지 말아줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 핵심 문장에 형광펜 강조를 넣어 읽는 순서를 안내합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="reading-sweep">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="reading-sweep">English</button>
+          <button type="button" class="replay-btn" data-replay="reading-sweep">다시 재생</button><button type="button" class="img-btn" data-imgcopy="reading-sweep">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="reading-sweep+letters">읽기 따라가기 + 글자 하나씩</button><button type="button" class="pair-chip" data-pair="reading-sweep+fade-in">읽기 따라가기 + 페이드 인</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="숫자·텍스트" data-id="review-stars" data-scenarios="후기·신뢰" data-search="후기 별 채우기 Review Stars Fill 후기 평점을 별이 차오르는 움직임으로 보여줄 때 후기·신뢰 공통">
+      <div class="fx-stage fx-review-stars"><div class="stars"><span class="starfill"></span><small>후기 평점 4.8</small></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>후기 별 채우기</h3><span class="fx-eng">Review Stars Fill</span>
+        <button type="button" class="fav-btn" data-fav="review-stars" aria-label="후기 별 채우기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">후기 평점을 별이 차오르는 움직임으로 보여줄 때</p>
+        <p class="fx-meta">상황 후기·신뢰 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 후기 별 채우기 (Review Stars Fill)] 별 5개가 왼쪽부터 0.15초 간격으로 채워지게 해줘. 실제 후기 평점만큼만 채우고, 평점 숫자를 함께 표기해 과장되지 않게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 실제 평점만큼 채운 별과 숫자 점수를 함께 표기합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="review-stars">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="review-stars">English</button>
+          <button type="button" class="replay-btn" data-replay="review-stars">다시 재생</button><button type="button" class="img-btn" data-imgcopy="review-stars">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="review-stars+count-up">후기 별 채우기 + 숫자 카운트업</button><button type="button" class="pair-chip" data-pair="review-stars+letters">후기 별 채우기 + 글자 하나씩</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="스크롤" data-id="sticky-swap" data-scenarios="메뉴·상품" data-search="고정 후 교체 Sticky Swap 설명 문구는 고정되고 사진만 바뀔 때 메뉴·상품 미용·뷰티 음식점·카페">
+      <div class="fx-stage fx-sticky-swap"><div class="swapbox"><div class="swap-a">사진 1</div><div class="swap-b">사진 2</div></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>고정 후 교체</h3><span class="fx-eng">Sticky Swap</span>
+        <button type="button" class="fav-btn" data-fav="sticky-swap" aria-label="고정 후 교체 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">설명 문구는 고정되고 사진만 바뀔 때</p>
+        <p class="fx-meta">상황 메뉴·상품 · 어울리는 업종 미용·뷰티, 음식점·카페</p>
+        <p class="fx-prompt">[모션: 고정 후 교체 (Sticky Swap)] 왼쪽 설명은 화면에 고정하고, 스크롤에 따라 오른쪽 사진만 차례로 바뀌게 해줘. 사진 교체는 부드럽게 겹쳐지게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 같은 설명에 사진만 바꾼 카드 세트로 표현합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="sticky-swap">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="sticky-swap">English</button>
+          <button type="button" class="replay-btn" data-replay="sticky-swap">다시 재생</button><button type="button" class="img-btn" data-imgcopy="sticky-swap">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="sticky-swap+reveal">고정 후 교체 + 스크롤 리빌</button><button type="button" class="pair-chip" data-pair="sticky-swap+fade-in">고정 후 교체 + 페이드 인</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="강조" data-id="tilt" data-scenarios="메뉴·상품" data-search="기울어 강조 Tilt 카드에 마우스를 올렸을 때 입체감을 줄 때 메뉴·상품 쇼핑·판매">
+      <div class="fx-stage fx-tilt"><div class="demo-card"><b>첫 방문 혜택</b><span>상담 후 가격 안내</span></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>기울어 강조</h3><span class="fx-eng">Tilt</span>
+        <button type="button" class="fav-btn" data-fav="tilt" aria-label="기울어 강조 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">카드에 마우스를 올렸을 때 입체감을 줄 때</p>
+        <p class="fx-meta">상황 메뉴·상품 · 어울리는 업종 쇼핑·판매</p>
+        <p class="fx-prompt">[모션: 기울어 강조 (Tilt)] 카드에 마우스를 올리면 마우스 방향으로 최대 6도까지 기울어지게 해줘. 벗어나면 부드럽게 돌아오게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 카드를 살짝 기울여 입체감을 냅니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="tilt">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="tilt">English</button>
+          <button type="button" class="replay-btn" data-replay="tilt">다시 재생</button><button type="button" class="img-btn" data-imgcopy="tilt">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="tilt+unfold-card">기울어 강조 + 펼침 카드</button><button type="button" class="pair-chip" data-pair="tilt+shine">기울어 강조 + 반짝임 지나가기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="호버·클릭" data-id="menu-indicator" data-scenarios="메뉴·상품" data-search="메뉴 표시 이동 Menu Indicator 메뉴 분류 탭을 눌렀을 때 현재 위치를 표시할 때 메뉴·상품 음식점·카페 쇼핑·판매">
+      <div class="fx-stage fx-menu-indicator"><div class="menutabs"><span class="mtab on">커트</span><span class="mtab">펌</span><span class="mtab">염색</span><i class="mtab-bar"></i></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>메뉴 표시 이동</h3><span class="fx-eng">Menu Indicator</span>
+        <button type="button" class="fav-btn" data-fav="menu-indicator" aria-label="메뉴 표시 이동 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">메뉴 분류 탭을 눌렀을 때 현재 위치를 표시할 때</p>
+        <p class="fx-meta">상황 메뉴·상품 · 어울리는 업종 음식점·카페, 쇼핑·판매</p>
+        <p class="fx-prompt">[모션: 메뉴 표시 이동 (Menu Indicator)] 탭을 누르면 표시 막대가 이전 탭에서 새 탭으로 0.3초 동안 미끄러져 이동하게 해줘. 막대 너비는 탭 글자 너비에 맞추고, 내용은 막대 도착과 함께 바뀌게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 선택된 분류만 강조색으로 표기합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="menu-indicator">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="menu-indicator">English</button>
+          <button type="button" class="replay-btn" data-replay="menu-indicator">다시 재생</button><button type="button" class="img-btn" data-imgcopy="menu-indicator">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="menu-indicator+underline">메뉴 표시 이동 + 밑줄 그어지기</button><button type="button" class="pair-chip" data-pair="menu-indicator+slide-in">메뉴 표시 이동 + 옆에서 밀려오기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="호버·클릭" data-id="underline" data-scenarios="메뉴·상품" data-search="밑줄 그어지기 Underline Grow 메뉴나 링크에 마우스를 올렸을 때 메뉴·상품 공통">
+      <div class="fx-stage fx-underline"><p class="demo-text"><a class="ulink" href="#" onclick="return false">가격 안내 보기</a></p></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>밑줄 그어지기</h3><span class="fx-eng">Underline Grow</span>
+        <button type="button" class="fav-btn" data-fav="underline" aria-label="밑줄 그어지기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">메뉴나 링크에 마우스를 올렸을 때</p>
+        <p class="fx-meta">상황 메뉴·상품 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 밑줄 그어지기 (Underline Grow)] 링크에 마우스를 올리면 밑줄이 왼쪽에서 오른쪽으로 0.3초 동안 그어지게 해줘. 글자 색은 바꾸지 말아줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 강조 밑줄을 직접 그어 넣습니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="underline">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="underline">English</button>
+          <button type="button" class="replay-btn" data-replay="underline">다시 재생</button><button type="button" class="img-btn" data-imgcopy="underline">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="underline+line-draw">밑줄 그어지기 + 선 그어지기</button><button type="button" class="pair-chip" data-pair="underline+fade-in">밑줄 그어지기 + 페이드 인</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="등장" data-id="slide-in" data-scenarios="메뉴·상품" data-search="옆에서 밀려오기 Slide In 후기 카드나 메뉴가 옆에서 들어올 때 메뉴·상품 공통">
+      <div class="fx-stage fx-slide-in"><div class="demo-card"><b>첫 방문 혜택</b><span>상담 후 가격 안내</span></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>옆에서 밀려오기</h3><span class="fx-eng">Slide In</span>
+        <button type="button" class="fav-btn" data-fav="slide-in" aria-label="옆에서 밀려오기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">후기 카드나 메뉴가 옆에서 들어올 때</p>
+        <p class="fx-meta">상황 메뉴·상품 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 옆에서 밀려오기 (Slide In)] 요소가 왼쪽 40px 밖에서 제자리로 0.5초 동안 밀려 들어오게 해줘. 튀지 않게 ease-out으로 마무리해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 요소를 한쪽으로 치우쳐 배치해 들어오는 방향을 암시합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="slide-in">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="slide-in">English</button>
+          <button type="button" class="replay-btn" data-replay="slide-in">다시 재생</button><button type="button" class="img-btn" data-imgcopy="slide-in">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="slide-in+fade-in">옆에서 밀려오기 + 페이드 인</button><button type="button" class="pair-chip" data-pair="slide-in+tilt">옆에서 밀려오기 + 기울어 강조</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="퇴장" data-id="slide-out" data-scenarios="메뉴·상품" data-search="옆으로 밀려 나가기 Slide Out 목록 항목이 옆으로 빠질 때 메뉴·상품 공통">
+      <div class="fx-stage fx-slide-out"><div class="demo-card"><b>첫 방문 혜택</b><span>상담 후 가격 안내</span></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>옆으로 밀려 나가기</h3><span class="fx-eng">Slide Out</span>
+        <button type="button" class="fav-btn" data-fav="slide-out" aria-label="옆으로 밀려 나가기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">목록 항목이 옆으로 빠질 때</p>
+        <p class="fx-meta">상황 메뉴·상품 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 옆으로 밀려 나가기 (Slide Out)] 요소가 오른쪽으로 40px 밀려나며 0.45초 동안 사라지게 해줘. 다음 항목이 빈자리를 자연스럽게 메우게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 요소를 가장자리로 밀어 시선을 다음으로 넘깁니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="slide-out">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="slide-out">English</button>
+          <button type="button" class="replay-btn" data-replay="slide-out">다시 재생</button><button type="button" class="img-btn" data-imgcopy="slide-out">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="slide-out+slide-in">옆으로 밀려 나가기 + 옆에서 밀려오기</button><button type="button" class="pair-chip" data-pair="slide-out+fade-out">옆으로 밀려 나가기 + 페이드 아웃</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="호버·클릭" data-id="fly-cart" data-scenarios="메뉴·상품" data-search="장바구니로 날아가기 Fly to Cart 상품을 장바구니에 담는 순간을 보여줄 때 메뉴·상품 쇼핑·판매">
+      <div class="fx-stage fx-fly-cart"><div class="flywrap"><span class="flythumb">상품</span><span class="flycart">장바구니 <b class="cartcount">0</b></span></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>장바구니로 날아가기</h3><span class="fx-eng">Fly to Cart</span>
+        <button type="button" class="fav-btn" data-fav="fly-cart" aria-label="장바구니로 날아가기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">상품을 장바구니에 담는 순간을 보여줄 때</p>
+        <p class="fx-meta">상황 메뉴·상품 · 어울리는 업종 쇼핑·판매</p>
+        <p class="fx-prompt">[모션: 장바구니로 날아가기 (Fly to Cart)] 담기 버튼을 누르면 상품 썸네일이 작아지며 장바구니 아이콘 쪽으로 포물선을 그리며 날아가게 해줘. 도착하면 장바구니 숫자 배지가 1 올라가며 한 번 튀게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 담기 버튼 옆에 장바구니 수량을 함께 표기합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="fly-cart">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="fly-cart">English</button>
+          <button type="button" class="replay-btn" data-replay="fly-cart">다시 재생</button><button type="button" class="img-btn" data-imgcopy="fly-cart">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="fly-cart+scale-out">장바구니로 날아가기 + 축소 퇴장</button><button type="button" class="pair-chip" data-pair="fly-cart+bounce">장바구니로 날아가기 + 통통 튀기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="등장" data-id="skeleton" data-scenarios="안내·이동" data-search="스켈레톤 로딩 Skeleton Loading 사진·목록이 늦게 뜰 때 빈 화면 대신 보여줄 때 안내·이동 공통">
+      <div class="fx-stage fx-skeleton"><div class="skel"><i></i><i></i><i></i></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>스켈레톤 로딩</h3><span class="fx-eng">Skeleton Loading</span>
+        <button type="button" class="fav-btn" data-fav="skeleton" aria-label="스켈레톤 로딩 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">사진·목록이 늦게 뜰 때 빈 화면 대신 보여줄 때</p>
+        <p class="fx-meta">상황 안내·이동 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 스켈레톤 로딩 (Skeleton Loading)] 내용이 로딩되는 동안 회색 블록 뼈대가 옅게 반짝이며 자리를 잡게 해줘. 실제 내용이 오면 블록과 같은 높이로 교체해 화면이 튀지 않게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 빈 틀 대신 실제 사진 비율의 회색 면으로 자리를 잡습니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="skeleton">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="skeleton">English</button>
+          <button type="button" class="replay-btn" data-replay="skeleton">다시 재생</button><button type="button" class="img-btn" data-imgcopy="skeleton">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="skeleton+fade-in">스켈레톤 로딩 + 페이드 인</button><button type="button" class="pair-chip" data-pair="skeleton+shine">스켈레톤 로딩 + 반짝임 지나가기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="퇴장" data-id="sink-out" data-scenarios="안내·이동" data-search="아래로 사라지기 Sink Out 카드가 아래로 내려가며 정리될 때 안내·이동 공통">
+      <div class="fx-stage fx-sink-out"><div class="demo-card"><b>첫 방문 혜택</b><span>상담 후 가격 안내</span></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>아래로 사라지기</h3><span class="fx-eng">Sink Out</span>
+        <button type="button" class="fav-btn" data-fav="sink-out" aria-label="아래로 사라지기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">카드가 아래로 내려가며 정리될 때</p>
+        <p class="fx-meta">상황 안내·이동 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 아래로 사라지기 (Sink Out)] 요소가 아래로 16px 내려가며 0.45초 동안 투명해지게 해줘. 급하게 떨어지지 않게 ease-in으로 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 요소를 아래쪽에 작게 배치해 정리된 느낌을 냅니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="sink-out">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="sink-out">English</button>
+          <button type="button" class="replay-btn" data-replay="sink-out">다시 재생</button><button type="button" class="img-btn" data-imgcopy="sink-out">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="sink-out+fade-out">아래로 사라지기 + 페이드 아웃</button><button type="button" class="pair-chip" data-pair="sink-out+scale-out">아래로 사라지기 + 축소 퇴장</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="호버·클릭" data-id="accordion" data-scenarios="안내·이동" data-search="아코디언 펼치기 Accordion 자주 묻는 질문을 접었다 펼칠 때 안내·이동 공통">
+      <div class="fx-stage fx-accordion"><div class="acc"><button type="button" class="acc-q">주차 되나요?<span>▾</span></button><div class="acc-a">건물 뒤편에 2시간 무료 주차가 됩니다.</div><button type="button" class="acc-q">예약 없이 가도 되나요?<span>▾</span></button><div class="acc-a">예약하시면 대기 없이 안내해 드립니다.</div></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>아코디언 펼치기</h3><span class="fx-eng">Accordion</span>
+        <button type="button" class="fav-btn" data-fav="accordion" aria-label="아코디언 펼치기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">자주 묻는 질문을 접었다 펼칠 때</p>
+        <p class="fx-meta">상황 안내·이동 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 아코디언 펼치기 (Accordion)] 질문을 누르면 답변이 0.3초 동안 부드럽게 펼쳐지고, 다른 질문을 열면 앞의 답변은 접히게 해줘. 펼침 상태는 화살표 방향으로 표시하고, 키보드 탭으로도 열 수 있게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 질문과 답을 한 카드에 함께 보여줍니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="accordion">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="accordion">English</button>
+          <button type="button" class="replay-btn" data-replay="accordion">다시 재생</button><button type="button" class="img-btn" data-imgcopy="accordion">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="accordion+unfold-card">아코디언 펼치기 + 펼침 카드</button><button type="button" class="pair-chip" data-pair="accordion+underline">아코디언 펼치기 + 밑줄 그어지기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="등장" data-id="open-badge" data-scenarios="안내·이동" data-search="영업중 배지 Open-Now Badge 지금 영업 중인지 한눈에 알려줄 때 안내·이동 공통">
+      <div class="fx-stage fx-open-badge"><p class="demo-text"><span class="openbadge"><i></i>영업중</span></p></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>영업중 배지</h3><span class="fx-eng">Open-Now Badge</span>
+        <button type="button" class="fav-btn" data-fav="open-badge" aria-label="영업중 배지 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">지금 영업 중인지 한눈에 알려줄 때</p>
+        <p class="fx-meta">상황 안내·이동 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 영업중 배지 (Open-Now Badge)] 영업중 배지가 뒤집히며 나타나고, 옆에 초록 점이 2초 간격으로 옅게 깜빡이게 해줘. 영업시간이 지나면 배지를 '영업 종료'로 바꾸는 조건도 함께 넣어줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 영업시간 문구 옆에 초록 점과 '영업중'을 함께 표기합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="open-badge">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="open-badge">English</button>
+          <button type="button" class="replay-btn" data-replay="open-badge">다시 재생</button><button type="button" class="img-btn" data-imgcopy="open-badge">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="open-badge+flip">영업중 배지 + 카드 뒤집기</button><button type="button" class="pair-chip" data-pair="open-badge+pulse">영업중 배지 + 맥박 뛰기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="등장" data-id="map-pin" data-scenarios="안내·이동" data-search="지도 핀 떨어지기 Map Pin Drop 오시는 길 지도에서 위치를 한 번에 짚어줄 때 안내·이동 공통">
+      <div class="fx-stage fx-map-pin"><div class="pinwrap"><div class="pin"></div><div class="pinshadow"></div><span>여기예요</span></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>지도 핀 떨어지기</h3><span class="fx-eng">Map Pin Drop</span>
+        <button type="button" class="fav-btn" data-fav="map-pin" aria-label="지도 핀 떨어지기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">오시는 길 지도에서 위치를 한 번에 짚어줄 때</p>
+        <p class="fx-meta">상황 안내·이동 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 지도 핀 떨어지기 (Map Pin Drop)] 지도 핀이 위에서 떨어져 제자리에 꽂히며 한 번 튀게 해줘. 떨어지는 시간은 0.5초, 착지 지점에 옅은 그림자가 퍼지게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 핀을 크게 두고 주소 문구를 바로 아래 붙입니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="map-pin">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="map-pin">English</button>
+          <button type="button" class="replay-btn" data-replay="map-pin">다시 재생</button><button type="button" class="img-btn" data-imgcopy="map-pin">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="map-pin+bounce">지도 핀 떨어지기 + 통통 튀기</button><button type="button" class="pair-chip" data-pair="map-pin+rise-up">지도 핀 떨어지기 + 아래서 떠오르기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="스크롤" data-id="progress" data-scenarios="안내·이동" data-search="진행 막대 Progress Bar 글을 얼마나 읽었는지 보여줄 때 안내·이동 공통">
+      <div class="fx-stage fx-progress"><div class="demo-barwrap"><div class="demo-bar"></div><p>읽는 중입니다</p></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>진행 막대</h3><span class="fx-eng">Progress Bar</span>
+        <button type="button" class="fav-btn" data-fav="progress" aria-label="진행 막대 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">글을 얼마나 읽었는지 보여줄 때</p>
+        <p class="fx-meta">상황 안내·이동 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 진행 막대 (Progress Bar)] 페이지 맨 위에 읽기 진행 막대를 두고, 스크롤 비율만큼 너비가 차오르게 해줘. 색은 브랜드 강조색, 높이는 3px로 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 단계 표시 막대를 직접 그려 진행도를 보여줍니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="progress">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="progress">English</button>
+          <button type="button" class="replay-btn" data-replay="progress">다시 재생</button><button type="button" class="img-btn" data-imgcopy="progress">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="progress+reveal">진행 막대 + 스크롤 리빌</button><button type="button" class="pair-chip" data-pair="progress+count-up">진행 막대 + 숫자 카운트업</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="퇴장" data-id="scale-out" data-scenarios="안내·이동" data-search="축소 퇴장 Scale Out 팝업이나 선택 카드가 닫힐 때 안내·이동 공통">
+      <div class="fx-stage fx-scale-out"><div class="demo-card"><b>첫 방문 혜택</b><span>상담 후 가격 안내</span></div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>축소 퇴장</h3><span class="fx-eng">Scale Out</span>
+        <button type="button" class="fav-btn" data-fav="scale-out" aria-label="축소 퇴장 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">팝업이나 선택 카드가 닫힐 때</p>
+        <p class="fx-meta">상황 안내·이동 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 축소 퇴장 (Scale Out)] 요소가 1배에서 0.9배로 줄며 0.35초 동안 사라지게 해줘. 중심 기준으로 줄어들게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 요소를 작게 줄여 중요도를 낮춥니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="scale-out">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="scale-out">English</button>
+          <button type="button" class="replay-btn" data-replay="scale-out">다시 재생</button><button type="button" class="img-btn" data-imgcopy="scale-out">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="scale-out+scale-in">축소 퇴장 + 확대 등장</button><button type="button" class="pair-chip" data-pair="scale-out+fade-out">축소 퇴장 + 페이드 아웃</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="등장" data-id="toast" data-scenarios="안내·이동" data-search="토스트 알림 Toast Notice 예약 완료·복사 완료 같은 짧은 알림을 띄울 때 안내·이동 공통">
+      <div class="fx-stage fx-toast"><div class="toastdemo">예약이 완료됐어요</div></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>토스트 알림</h3><span class="fx-eng">Toast Notice</span>
+        <button type="button" class="fav-btn" data-fav="toast" aria-label="토스트 알림 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">예약 완료·복사 완료 같은 짧은 알림을 띄울 때</p>
+        <p class="fx-meta">상황 안내·이동 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 토스트 알림 (Toast Notice)] 알림이 화면 아래에서 떠올라 2.5초 머물다 사라지게 해줘. 본문을 가리지 않게 아래쪽에 두고, 여러 알림이 겹치면 위로 쌓이게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 알림 문구를 버튼 바로 아래에 작게 표기합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="toast">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="toast">English</button>
+          <button type="button" class="replay-btn" data-replay="toast">다시 재생</button><button type="button" class="img-btn" data-imgcopy="toast">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="toast+rise-up">토스트 알림 + 아래서 떠오르기</button><button type="button" class="pair-chip" data-pair="toast+fade-out">토스트 알림 + 페이드 아웃</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="퇴장" data-id="fade-out" data-scenarios="안내·이동" data-search="페이드 아웃 Fade Out 알림이나 안내 문구가 사라질 때 안내·이동 공통">
+      <div class="fx-stage fx-fade-out"><p class="demo-text">예약은 여기서</p></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>페이드 아웃</h3><span class="fx-eng">Fade Out</span>
+        <button type="button" class="fav-btn" data-fav="fade-out" aria-label="페이드 아웃 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">알림이나 안내 문구가 사라질 때</p>
+        <p class="fx-meta">상황 안내·이동 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 페이드 아웃 (Fade Out)] 요소가 투명도 1에서 0으로 0.4초 동안 사라지게 해줘. 사라진 뒤에는 자리를 차지하지 않게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 보조 문구를 옅은 색으로 낮춰 물러나게 합니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="fade-out">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="fade-out">English</button>
+          <button type="button" class="replay-btn" data-replay="fade-out">다시 재생</button><button type="button" class="img-btn" data-imgcopy="fade-out">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="fade-out+fade-in">페이드 아웃 + 페이드 인</button><button type="button" class="pair-chip" data-pair="fade-out+sink-out">페이드 아웃 + 아래로 사라지기</button></div>
+      </div>
+    </article>
+    <article class="fx-card" data-cat="강조" data-id="shake" data-scenarios="안내·이동" data-search="흔들기 Shake 입력 오류처럼 다시 보게 할 때 안내·이동 공통">
+      <div class="fx-stage fx-shake"><button class="demo-btn" type="button">예약하기</button></div>
+      <div class="fx-body">
+        <div class="fx-title"><h3>흔들기</h3><span class="fx-eng">Shake</span>
+        <button type="button" class="fav-btn" data-fav="shake" aria-label="흔들기 즐겨찾기"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+        <p class="fx-when">입력 오류처럼 다시 보게 할 때</p>
+        <p class="fx-meta">상황 안내·이동 · 어울리는 업종 공통</p>
+        <p class="fx-prompt">[모션: 흔들기 (Shake)] 요소가 좌우로 6px씩 세 번 흔들리게 해줘. 전체 0.4초로 짧게 끝내고, 오류 안내 문구와 함께 보여줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.</p>
+        <div class="fx-img"><b>이미지 적용</b> 정지 이미지에서는 기울어진 배치와 경고 색으로 긴장감을 냅니다.<br><span>움직이는 이미지로 만들려면 아래 버튼으로 영상 프롬프트를 복사하세요.</span></div>
+        <div class="fx-actions">
+          <button type="button" class="copy-btn" data-copy="shake">프롬프트 복사</button>
+          <button type="button" class="replay-btn" data-copy-en="shake">English</button>
+          <button type="button" class="replay-btn" data-replay="shake">다시 재생</button><button type="button" class="img-btn" data-imgcopy="shake">이미지 움직이기 프롬프트</button>
+        </div>
+        <div class="fx-pairs"><span>조합 예시</span><button type="button" class="pair-chip" data-pair="shake+press">흔들기 + 눌림 효과</button><button type="button" class="pair-chip" data-pair="shake+fade-in">흔들기 + 페이드 인</button></div>
+      </div>
+    </article></div>
+<section class="builder" id="builder">
+<h2>조합 만들기</h2>
+<p>효과 두 개를 골라 섞어보세요. 아래 미리보기에서 두 효과가 차례로 재생되고, 합친 프롬프트를 복사할 수 있습니다. 예를 들어 "아래서 떠오르기 + 반짝임"은 가격표 등장에, "숫자 카운트업 + 맥박 뛰기"는 후기 숫자 강조에 어울립니다.</p>
+<div class="cols">
+<div>
+<label>첫 번째 효과<select id="selA"><option value="letters">글자 하나씩 (Stagger Letters)</option><option value="letter-decode">글자 해독 (Letter Decode)</option><option value="word-swap">단어 갈아끼우기 (Word Swap)</option><option value="wave">물결 흔들기 (Wave)</option><option value="line-draw">선 그어지기 (Line Draw)</option><option value="reveal">스크롤 리빌 (Reveal on Scroll)</option><option value="scroll-hint">스크롤 힌트 (Scroll Hint)</option><option value="parallax">시차 이동 (Parallax)</option><option value="rise-up">아래서 떠오르기 (Rise Up)</option><option value="typewriter">타이핑 (Typewriter)</option><option value="fade-in">페이드 인 (Fade In)</option><option value="blur-in">흐림 풀리기 (Blur In)</option><option value="price-stamp">가격 스탬프 (Price Stamp)</option><option value="shine">반짝임 지나가기 (Shine Sweep)</option><option value="flip">카드 뒤집기 (Flip Card)</option><option value="coupon-tear">쿠폰 뜯기 (Coupon Tear)</option><option value="unfold-card">펼침 카드 (Unfold Card)</option><option value="scale-in">확대 등장 (Scale In)</option><option value="rotate-in">회전 등장 (Rotate In)</option><option value="pull-button">끌어당기는 버튼 (Pull Button)</option><option value="seats-left">남은 자리 (Seats Left)</option><option value="press">눌림 효과 (Press)</option><option value="pulse">맥박 뛰기 (Pulse)</option><option value="chat-rise">문의 버튼 떠오르기 (Chat Button Rise)</option><option value="bounce">통통 튀기 (Bounce)</option><option value="marquee">마퀴 흐름 (Marquee)</option><option value="before-after">비포애프터 슬라이더 (Before-After Slider)</option><option value="count-up">숫자 카운트업 (Count Up)</option><option value="reading-sweep">읽기 따라가기 (Reading Sweep)</option><option value="review-stars">후기 별 채우기 (Review Stars Fill)</option><option value="sticky-swap">고정 후 교체 (Sticky Swap)</option><option value="tilt">기울어 강조 (Tilt)</option><option value="menu-indicator">메뉴 표시 이동 (Menu Indicator)</option><option value="underline">밑줄 그어지기 (Underline Grow)</option><option value="slide-in">옆에서 밀려오기 (Slide In)</option><option value="slide-out">옆으로 밀려 나가기 (Slide Out)</option><option value="fly-cart">장바구니로 날아가기 (Fly to Cart)</option><option value="skeleton">스켈레톤 로딩 (Skeleton Loading)</option><option value="sink-out">아래로 사라지기 (Sink Out)</option><option value="accordion">아코디언 펼치기 (Accordion)</option><option value="open-badge">영업중 배지 (Open-Now Badge)</option><option value="map-pin">지도 핀 떨어지기 (Map Pin Drop)</option><option value="progress">진행 막대 (Progress Bar)</option><option value="scale-out">축소 퇴장 (Scale Out)</option><option value="toast">토스트 알림 (Toast Notice)</option><option value="fade-out">페이드 아웃 (Fade Out)</option><option value="shake">흔들기 (Shake)</option></select></label>
+<label>두 번째 효과<select id="selB"><option value="letters">글자 하나씩 (Stagger Letters)</option><option value="letter-decode">글자 해독 (Letter Decode)</option><option value="word-swap">단어 갈아끼우기 (Word Swap)</option><option value="wave">물결 흔들기 (Wave)</option><option value="line-draw">선 그어지기 (Line Draw)</option><option value="reveal">스크롤 리빌 (Reveal on Scroll)</option><option value="scroll-hint">스크롤 힌트 (Scroll Hint)</option><option value="parallax">시차 이동 (Parallax)</option><option value="rise-up">아래서 떠오르기 (Rise Up)</option><option value="typewriter">타이핑 (Typewriter)</option><option value="fade-in">페이드 인 (Fade In)</option><option value="blur-in">흐림 풀리기 (Blur In)</option><option value="price-stamp">가격 스탬프 (Price Stamp)</option><option value="shine">반짝임 지나가기 (Shine Sweep)</option><option value="flip">카드 뒤집기 (Flip Card)</option><option value="coupon-tear">쿠폰 뜯기 (Coupon Tear)</option><option value="unfold-card">펼침 카드 (Unfold Card)</option><option value="scale-in">확대 등장 (Scale In)</option><option value="rotate-in">회전 등장 (Rotate In)</option><option value="pull-button">끌어당기는 버튼 (Pull Button)</option><option value="seats-left">남은 자리 (Seats Left)</option><option value="press">눌림 효과 (Press)</option><option value="pulse">맥박 뛰기 (Pulse)</option><option value="chat-rise">문의 버튼 떠오르기 (Chat Button Rise)</option><option value="bounce">통통 튀기 (Bounce)</option><option value="marquee">마퀴 흐름 (Marquee)</option><option value="before-after">비포애프터 슬라이더 (Before-After Slider)</option><option value="count-up">숫자 카운트업 (Count Up)</option><option value="reading-sweep">읽기 따라가기 (Reading Sweep)</option><option value="review-stars">후기 별 채우기 (Review Stars Fill)</option><option value="sticky-swap">고정 후 교체 (Sticky Swap)</option><option value="tilt">기울어 강조 (Tilt)</option><option value="menu-indicator">메뉴 표시 이동 (Menu Indicator)</option><option value="underline">밑줄 그어지기 (Underline Grow)</option><option value="slide-in">옆에서 밀려오기 (Slide In)</option><option value="slide-out">옆으로 밀려 나가기 (Slide Out)</option><option value="fly-cart">장바구니로 날아가기 (Fly to Cart)</option><option value="skeleton">스켈레톤 로딩 (Skeleton Loading)</option><option value="sink-out">아래로 사라지기 (Sink Out)</option><option value="accordion">아코디언 펼치기 (Accordion)</option><option value="open-badge">영업중 배지 (Open-Now Badge)</option><option value="map-pin">지도 핀 떨어지기 (Map Pin Drop)</option><option value="progress">진행 막대 (Progress Bar)</option><option value="scale-out">축소 퇴장 (Scale Out)</option><option value="toast">토스트 알림 (Toast Notice)</option><option value="fade-out">페이드 아웃 (Fade Out)</option><option value="shake">흔들기 (Shake)</option></select></label>
+<textarea id="comboPrompt" readonly></textarea>
+<button type="button" class="go" id="comboCopy">조합 프롬프트 복사</button>
+</div>
+<div class="stage2" id="comboStage"></div>
+</div>
+</section>
+<div class="note-box"><b>라이선스 안내.</b> 이 사전의 프롬프트와 데모 코드는 MIT 라이선스로 공개됩니다. 고객 사이트를 포함해 자유롭게 쓰고 고칠 수 있습니다. 새 효과를 제안하거나 영어 프롬프트를 다듬는 기여는 GitHub 저장소의 CONTRIBUTING.md를 참고하세요.</div>
+<section class="faq"><h2>자주 묻는 질문</h2><div class="faq-item"><h3>모션딕은 어떻게 쓰나요?</h3><p>위쪽 상황 버튼으로 지금 만드는 화면(첫인상·가격·예약 등)에 맞는 효과를 고르고, 카드에서 움직임을 눈으로 확인한 뒤 프롬프트 복사 버튼을 눌러 AI 코딩 도구나 영상 제작 도구에 붙여넣으면 됩니다. 효과 두 개를 섞고 싶으면 조합 예시를 누르거나 아래 조합 만들기를 쓰세요.</p></div><div class="faq-item"><h3>왜 상황별로 나눴나요?</h3><p>움직임 이름만으로는 어디에 써야 할지 알기 어렵기 때문입니다. 이 사전은 사장님 홈페이지 제작 경험을 바탕으로 효과를 첫인상·가격·혜택·예약·문의·후기·신뢰·메뉴·상품·안내·이동 상황으로 나눠, 만드는 화면에 맞는 움직임을 바로 고를 수 있게 했습니다.</p></div><div class="faq-item"><h3>모션을 많이 넣으면 좋은가요?</h3><p>아닙니다. 모션은 예약 버튼, 가격 카드, 예약 단계처럼 행동이 일어나는 전환 지점에만 쓰는 것이 좋습니다. 본문 읽기를 방해하는 움직임은 빼고, 검색 노출 구조를 먼저 잡은 뒤 모션을 얹으세요.</p></div><div class="faq-item"><h3>홈페이지 빌더(아임웹 등)에도 쓸 수 있나요?</h3><p>프롬프트는 AI 코딩 도구에 붙여넣는 지시문이라, 코드 위젯이나 커스텀 코드를 넣을 수 있는 빌더에서 적용할 수 있습니다. 적용 전에는 시안에서 먼저 검증하고, 모바일에서도 동작하는지 확인하세요.</p></div><div class="faq-item"><h3>이 사전의 효과를 고객 사이트에 써도 되나요?</h3><p>네. 이 저장소의 프롬프트와 데모 코드는 MIT 라이선스라 고객 사이트를 포함해 자유롭게 사용할 수 있습니다. 새 효과를 추가하고 싶다면 GitHub 저장소에 PR을 보내주세요.</p></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<span>모션딕 (MotionDict) — MIT License</span>
+<span><a href="https://github.com/DestinyKim/motion-prompt-dict">GitHub</a> · <a href="https://github.com/DestinyKim/motion-prompt-dict/blob/main/LICENSE">라이선스</a></span>
+</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+var PROMPTS={"letters": "[모션: 글자 하나씩 (Stagger Letters)] 제목을 한 글자씩 0.04초 간격으로 아래에서 떠오르며 나타나게 해줘. 긴 문장에는 쓰지 말고 짧은 제목에만 적용해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "letter-decode": "[모션: 글자 해독 (Letter Decode)] 제목 글자가 무작위 문자로 섞이다가 왼쪽부터 차례로 원래 글자로 정해지게 해줘. 전체 0.8초로 짧게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "word-swap": "[모션: 단어 갈아끼우기 (Word Swap)] 제목 속 한 단어가 위로 굴러가며 다음 단어로 바뀌게 해줘. 단어마다 1.8초씩 보여주고 세 개까지만 돌려줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "wave": "[모션: 물결 흔들기 (Wave)] 제목 글자들이 왼쪽부터 차례로 6px씩 올랐다 내려오는 물결 움직임을 1.2초 동안 한 번 재생하게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "line-draw": "[모션: 선 그어지기 (Line Draw)] 제목 아래 가로선이 왼쪽에서 오른쪽으로 0.6초 동안 그어지게 해줘. 선 굵기는 3px, 색은 브랜드 강조색으로 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "reveal": "[모션: 스크롤 리빌 (Reveal on Scroll)] 요소가 화면에 들어오는 순간 아래 20px에서 떠오르며 나타나게 해줘. 한 번 나타난 뒤에는 다시 숨기지 말아줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "scroll-hint": "[모션: 스크롤 힌트 (Scroll Hint)] 첫 화면 아래쪽에 화살표가 1.4초 간격으로 위아래로 움직이며 스크롤을 안내하게 해줘. 사용자가 스크롤을 시작하면 힌트는 사라지게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "parallax": "[모션: 시차 이동 (Parallax)] 스크롤할 때 배경 이미지는 문구보다 느리게 움직이게 해줘. 속도 차이는 작게 해서 어지럽지 않게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "rise-up": "[모션: 아래서 떠오르기 (Rise Up)] 요소가 아래 24px 지점에서 제자리로 0.6초 동안 ease-out으로 떠오르며 나타나게 해줘. 여러 개면 0.08초 간격으로 차례로 재생해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "typewriter": "[모션: 타이핑 (Typewriter)] 제목이 한 글자씩 0.06초 간격으로 써지고 끝에 커서가 깜빡이게 해줘. 다 쓰면 커서는 2초 뒤 사라지게 하고, 긴 문장에는 쓰지 말아줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "fade-in": "[모션: 페이드 인 (Fade In)] 요소가 투명도 0에서 1로 0.6초 동안 부드럽게 나타나게 해줘. 움직임은 없이 투명도만 바꿔줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "blur-in": "[모션: 흐림 풀리기 (Blur In)] 요소가 흐릿한 상태(blur 8px)에서 또렷해지며 0.7초 동안 나타나게 해줘. 투명도도 함께 올려줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "price-stamp": "[모션: 가격 스탬프 (Price Stamp)] 가격 배지가 도장처럼 1.4배 크기에서 1배로 찍히며 -4도 기울어지게 해줘. 찍히는 순간 0.25초, 이후에는 가만히 있게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "shine": "[모션: 반짝임 지나가기 (Shine Sweep)] 카드 위로 빛줄기가 왼쪽에서 오른쪽으로 0.9초 동안 한 번 지나가게 해줘. 글자가 가려지지 않게 빛은 옅게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "flip": "[모션: 카드 뒤집기 (Flip Card)] 카드에 마우스를 올리거나 누르면 가로축으로 뒤집혀 뒷면 내용이 보이게 해줘. 뒤집기는 0.6초로 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "coupon-tear": "[모션: 쿠폰 뜯기 (Coupon Tear)] 쿠폰 카드 오른쪽 절취선이 점선으로 보이고, 누르면 쿠폰 조각이 살짝 들리며 뜯기는 느낌으로 기울어지게 해줘. 실제 쿠폰 코드 복사는 따로 버튼으로 분리해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "unfold-card": "[모션: 펼침 카드 (Unfold Card)] 카드를 누르면 그 카드만 넓어지며 자세한 내용이 펼쳐지게 해줘. 나머지 카드는 좁아지되 사라지지 않게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "scale-in": "[모션: 확대 등장 (Scale In)] 요소가 0.85배 크기에서 1배로 0.45초 동안 커지며 나타나게 해줘. 중심을 기준으로 커지게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "rotate-in": "[모션: 회전 등장 (Rotate In)] 요소가 -6도 기울어진 상태에서 0도로 돌아오며 0.5초 동안 나타나게 해줘. 과하게 돌지 않게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "pull-button": "[모션: 끌어당기는 버튼 (Pull Button)] 버튼이 마우스 커서 방향으로 최대 6px까지 따라 움직이게 해줘. 커서가 멀어지면 제자리로 돌아오게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "seats-left": "[모션: 남은 자리 (Seats Left)] 남은 자리를 점 5개 중 채워진 점으로 보여주고, 예약이 차면 점이 하나씩 꺼지게 해줘. 실제 남은 자리 수와 다르게 표시하지 말고, 숫자가 0이면 '마감'으로 바꿔줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "press": "[모션: 눌림 효과 (Press)] 버튼을 누르는 순간 0.97배로 살짝 줄고 그림자도 얕아지게 해줘. 떼면 원래대로 돌아오게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "pulse": "[모션: 맥박 뛰기 (Pulse)] 버튼이 1배에서 1.04배로 커졌다 돌아오기를 1.6초 간격으로 반복하게 해줘. 너무 크지 않게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "chat-rise": "[모션: 문의 버튼 떠오르기 (Chat Button Rise)] 문의 버튼이 아래에서 떠오르며 나타나고, 3초 뒤 한 번만 살짝 흔들려 시선을 끌게 해줘. 본문을 가리지 않게 오른쪽 아래 여백을 확보하고, 반복 흔들기는 하지 말아줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "bounce": "[모션: 통통 튀기 (Bounce)] 요소가 위로 8px 튀어 올랐다가 두 번 작게 튀며 멈추게 해줘. 전체 0.7초, 반복은 하지 말아줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "marquee": "[모션: 마퀴 흐름 (Marquee)] 문구 목록이 오른쪽에서 왼쪽으로 일정 속도로 계속 흐르게 해줘. 마우스를 올리면 멈추게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "before-after": "[모션: 비포애프터 슬라이더 (Before-After Slider)] 전후 사진 두 장을 겹치고 가운데 손잡이를 좌우로 끌면 경계가 움직이며 비교되게 해줘. 손잡이는 손가락으로 끌기 쉽게 44px 이상으로 만들고, 전·후 라벨을 양쪽에 붙여줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "count-up": "[모션: 숫자 카운트업 (Count Up)] 숫자가 0부터 목표값까지 1.2초 동안 빠르게 올라가게 해줘. 화면에 들어올 때 한 번만 재생하고, 실제 확인된 숫자만 써줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "reading-sweep": "[모션: 읽기 따라가기 (Reading Sweep)] 문장이 읽히는 순서대로 단어에 옅은 배경 강조가 차례로 지나가게 해줘. 전체 문장을 한 번에 다 강조하지 말아줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "review-stars": "[모션: 후기 별 채우기 (Review Stars Fill)] 별 5개가 왼쪽부터 0.15초 간격으로 채워지게 해줘. 실제 후기 평점만큼만 채우고, 평점 숫자를 함께 표기해 과장되지 않게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "sticky-swap": "[모션: 고정 후 교체 (Sticky Swap)] 왼쪽 설명은 화면에 고정하고, 스크롤에 따라 오른쪽 사진만 차례로 바뀌게 해줘. 사진 교체는 부드럽게 겹쳐지게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "tilt": "[모션: 기울어 강조 (Tilt)] 카드에 마우스를 올리면 마우스 방향으로 최대 6도까지 기울어지게 해줘. 벗어나면 부드럽게 돌아오게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "menu-indicator": "[모션: 메뉴 표시 이동 (Menu Indicator)] 탭을 누르면 표시 막대가 이전 탭에서 새 탭으로 0.3초 동안 미끄러져 이동하게 해줘. 막대 너비는 탭 글자 너비에 맞추고, 내용은 막대 도착과 함께 바뀌게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "underline": "[모션: 밑줄 그어지기 (Underline Grow)] 링크에 마우스를 올리면 밑줄이 왼쪽에서 오른쪽으로 0.3초 동안 그어지게 해줘. 글자 색은 바꾸지 말아줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "slide-in": "[모션: 옆에서 밀려오기 (Slide In)] 요소가 왼쪽 40px 밖에서 제자리로 0.5초 동안 밀려 들어오게 해줘. 튀지 않게 ease-out으로 마무리해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "slide-out": "[모션: 옆으로 밀려 나가기 (Slide Out)] 요소가 오른쪽으로 40px 밀려나며 0.45초 동안 사라지게 해줘. 다음 항목이 빈자리를 자연스럽게 메우게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "fly-cart": "[모션: 장바구니로 날아가기 (Fly to Cart)] 담기 버튼을 누르면 상품 썸네일이 작아지며 장바구니 아이콘 쪽으로 포물선을 그리며 날아가게 해줘. 도착하면 장바구니 숫자 배지가 1 올라가며 한 번 튀게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "skeleton": "[모션: 스켈레톤 로딩 (Skeleton Loading)] 내용이 로딩되는 동안 회색 블록 뼈대가 옅게 반짝이며 자리를 잡게 해줘. 실제 내용이 오면 블록과 같은 높이로 교체해 화면이 튀지 않게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "sink-out": "[모션: 아래로 사라지기 (Sink Out)] 요소가 아래로 16px 내려가며 0.45초 동안 투명해지게 해줘. 급하게 떨어지지 않게 ease-in으로 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "accordion": "[모션: 아코디언 펼치기 (Accordion)] 질문을 누르면 답변이 0.3초 동안 부드럽게 펼쳐지고, 다른 질문을 열면 앞의 답변은 접히게 해줘. 펼침 상태는 화살표 방향으로 표시하고, 키보드 탭으로도 열 수 있게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "open-badge": "[모션: 영업중 배지 (Open-Now Badge)] 영업중 배지가 뒤집히며 나타나고, 옆에 초록 점이 2초 간격으로 옅게 깜빡이게 해줘. 영업시간이 지나면 배지를 '영업 종료'로 바꾸는 조건도 함께 넣어줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "map-pin": "[모션: 지도 핀 떨어지기 (Map Pin Drop)] 지도 핀이 위에서 떨어져 제자리에 꽂히며 한 번 튀게 해줘. 떨어지는 시간은 0.5초, 착지 지점에 옅은 그림자가 퍼지게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "progress": "[모션: 진행 막대 (Progress Bar)] 페이지 맨 위에 읽기 진행 막대를 두고, 스크롤 비율만큼 너비가 차오르게 해줘. 색은 브랜드 강조색, 높이는 3px로 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "scale-out": "[모션: 축소 퇴장 (Scale Out)] 요소가 1배에서 0.9배로 줄며 0.35초 동안 사라지게 해줘. 중심 기준으로 줄어들게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "toast": "[모션: 토스트 알림 (Toast Notice)] 알림이 화면 아래에서 떠올라 2.5초 머물다 사라지게 해줘. 본문을 가리지 않게 아래쪽에 두고, 여러 알림이 겹치면 위로 쌓이게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "fade-out": "[모션: 페이드 아웃 (Fade Out)] 요소가 투명도 1에서 0으로 0.4초 동안 사라지게 해줘. 사라진 뒤에는 자리를 차지하지 않게 해줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘.", "shake": "[모션: 흔들기 (Shake)] 요소가 좌우로 6px씩 세 번 흔들리게 해줘. 전체 0.4초로 짧게 끝내고, 오류 안내 문구와 함께 보여줘. 움직임은 전환 지점에만 쓰고, 본문 읽기를 방해하지 않게 해줘. 모바일에서도 동작하는지 확인해줘."};
+var PROMPTS_EN={"letters": "[Motion: Stagger Letters] Make the heading letters rise one by one with a 0.04s stagger. Apply only to short headings, not long sentences. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "letter-decode": "[Motion: Letter Decode] Shuffle the heading letters into random characters, then resolve them into the original text from the left. Keep it short: 0.8s total. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "word-swap": "[Motion: Word Swap] Swap one word in the heading upward to the next word. Show each word for 1.8s, cycle at most three words. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "wave": "[Motion: Wave] Make the heading letters rise 6px one after another in a wave, playing once over 1.2s. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "line-draw": "[Motion: Line Draw] Draw a horizontal line under the heading from left to right over 0.6s. Line weight 3px, color: brand accent. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "reveal": "[Motion: Reveal on Scroll] When the element enters the viewport, make it rise from 20px below and fade in. Once shown, do not hide it again. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "scroll-hint": "[Motion: Scroll Hint] Bounce a small arrow up and down every 1.4s at the bottom of the first screen to hint at scrolling. Hide the hint once the user starts scrolling. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "parallax": "[Motion: Parallax] On scroll, move the background image slower than the text. Keep the speed difference small so it does not feel dizzying. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "rise-up": "[Motion: Rise Up] Make the element rise from 24px below into place over 0.6s with ease-out. If there are several, play them in sequence with a 0.08s stagger. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "typewriter": "[Motion: Typewriter] Type the heading letter by letter at 0.06s intervals with a blinking cursor at the end. Hide the cursor 2s after finishing, and avoid long sentences. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "fade-in": "[Motion: Fade In] Make the element appear smoothly over 0.6s, opacity from 0 to 1. No movement — change opacity only. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "blur-in": "[Motion: Blur In] Make the element sharpen from blur(8px) over 0.7s while its opacity rises. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "price-stamp": "[Motion: Price Stamp] Make the price badge stamp in from 1.4x to 1x with a -4deg tilt over 0.25s, then stay still. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "shine": "[Motion: Shine Sweep] Sweep a band of light across the card from left to right once over 0.9s. Keep the light faint so text stays readable. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "flip": "[Motion: Flip Card] On hover or tap, flip the card on its horizontal axis to reveal the back. Flip duration 0.6s. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "coupon-tear": "[Motion: Coupon Tear] Show a dashed tear line on the coupon card; on tap, tilt the coupon stub slightly as if tearing. Keep the copy-code action as a separate button. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "unfold-card": "[Motion: Unfold Card] When a card is clicked, expand only that card to reveal details. The others narrow but do not disappear. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "scale-in": "[Motion: Scale In] Make the element grow from 0.85x to 1x over 0.45s. Scale from the center. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "rotate-in": "[Motion: Rotate In] Make the element return from a -6deg tilt to 0deg over 0.5s. Keep the rotation subtle. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "pull-button": "[Motion: Pull Button] Make the button follow the cursor up to 6px toward it. Return to place when the cursor moves away. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "seats-left": "[Motion: Seats Left] Show remaining seats as filled dots out of five; each booking turns one dot off. Never display a number different from the real remaining seats, and switch to Sold Out at zero. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "press": "[Motion: Press] When pressed, shrink the button slightly to 0.97x and flatten its shadow. Restore on release. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "pulse": "[Motion: Pulse] Make the button pulse from 1x to 1.04x and back every 1.6s. Keep the scale subtle. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "chat-rise": "[Motion: Chat Button Rise] Make the contact button rise in from below, then wiggle once after 3s to catch attention. Keep clear space at the bottom right so it never covers body text, and do not repeat the wiggle. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "bounce": "[Motion: Bounce] Make the element hop up 8px, bounce twice smaller, then stop. Total 0.7s, no looping. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "marquee": "[Motion: Marquee] Make the list of phrases flow continuously from right to left at a steady speed. Pause on hover. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "before-after": "[Motion: Before-After Slider] Overlap two before/after photos with a draggable center handle that moves the boundary. Make the handle at least 44px for touch, and label both sides Before and After. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "count-up": "[Motion: Count Up] Count the number up from 0 to the target over 1.2s. Play once when it enters the viewport, and only use verified real numbers. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "reading-sweep": "[Motion: Reading Sweep] Highlight the sentence with a faint background sweep in reading order. Do not highlight the whole sentence at once. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "review-stars": "[Motion: Review Stars Fill] Fill five stars from the left at 0.15s intervals. Fill only up to the real review rating and show the numeric score beside them so it never overstates. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "sticky-swap": "[Motion: Sticky Swap] Pin the description on the left and swap only the photo on the right as the user scrolls. Crossfade the photos smoothly. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "tilt": "[Motion: Tilt] When the mouse hovers over the card, tilt it up to 6deg toward the cursor. Ease back smoothly when the cursor leaves. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "menu-indicator": "[Motion: Menu Indicator] On tab tap, slide the indicator bar from the previous tab to the new one over 0.3s, matching the tab text width. Swap the content as the bar arrives. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "underline": "[Motion: Underline Grow] On hover, draw an underline under the link from left to right over 0.3s. Do not change the text color. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "slide-in": "[Motion: Slide In] Make the element slide in from 40px to the left over 0.5s. Finish gently with ease-out, no bouncing. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "slide-out": "[Motion: Slide Out] Make the element slide out 40px to the right while fading over 0.45s. Let the next item naturally fill the gap. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "fly-cart": "[Motion: Fly to Cart] On Add, shrink the product thumbnail and fly it along a curve to the cart icon. On arrival, bounce the cart count badge as it increments by one. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "skeleton": "[Motion: Skeleton Loading] While content loads, show softly shimmering gray skeleton blocks holding the layout. Swap in real content at the same height so the page does not jump. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "sink-out": "[Motion: Sink Out] Make the element sink 16px down while fading out over 0.45s. Use ease-in so it does not drop abruptly. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "accordion": "[Motion: Accordion] On tap, expand the answer smoothly over 0.3s and collapse the previously open one. Show state with a rotating arrow and make it keyboard accessible. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "open-badge": "[Motion: Open-Now Badge] Flip the Open badge in with a green dot softly blinking every 2s. Add a condition that switches the badge to Closed after business hours. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "map-pin": "[Motion: Map Pin Drop] Make a map pin drop from above and land with one small bounce over 0.5s, with a soft shadow spreading at the landing point. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "progress": "[Motion: Progress Bar] Put a reading progress bar at the top of the page that fills with scroll ratio. Brand accent color, 3px tall. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "scale-out": "[Motion: Scale Out] Make the element shrink from 1x to 0.9x while fading out over 0.35s. Scale from the center. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "toast": "[Motion: Toast Notice] Make the notice rise from the bottom, stay 2.5s, then fade away. Keep it at the bottom so it never covers body text, and stack multiple notices upward. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "fade-out": "[Motion: Fade Out] Make the element fade out over 0.4s, opacity from 1 to 0. After it disappears, it should not take up space. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too.", "shake": "[Motion: Shake] Shake the element left and right by 6px, three times. Keep it short at 0.4s total, paired with an error message. Apply the motion only at transition points so it does not interfere with reading, and make sure it works on mobile too."};
+var IMG_PROMPTS_EN={"letters": "[Image to video: Stagger Letters] Turn the attached image into a 3-second video where heading letters appear one by one. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "letter-decode": "[Image to video: Letter Decode] Turn the attached image into a 3-second video where letters shuffle then settle. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "word-swap": "[Image to video: Word Swap] Turn the attached image into a 3-second video where one word swaps upward. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "wave": "[Image to video: Wave] Turn the attached image into a 3-second video where letters ripple like a wave. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "line-draw": "[Image to video: Line Draw] Turn the attached image into a 3-second video where a line draws itself under the heading. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "reveal": "[Image to video: Reveal on Scroll] Turn the attached image into a 3-second video where elements rise into view. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "scroll-hint": "[Image to video: Scroll Hint] Turn the attached image into a 3-second video where an arrow bounces to hint at scrolling. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "parallax": "[Image to video: Parallax] Turn the attached image into a 3-second video where background and foreground move at different speeds. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "rise-up": "[Image to video: Rise Up] Turn the attached image into a 3-second video where elements rise slightly from below. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "typewriter": "[Image to video: Typewriter] Turn the attached image into a 3-second video where the heading types out letter by letter. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "fade-in": "[Image to video: Fade In] Turn the attached image into a 3-second video where the whole image brightens smoothly into view. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "blur-in": "[Image to video: Blur In] Turn the attached image into a 3-second video where the blurry image sharpens. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "price-stamp": "[Image to video: Price Stamp] Turn the attached image into a 3-second video where the price badge stamps in. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "shine": "[Image to video: Shine Sweep] Turn the attached image into a 3-second video where a band of light sweeps across once. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "flip": "[Image to video: Flip Card] Turn the attached image into a 3-second video where the card flips over. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "coupon-tear": "[Image to video: Coupon Tear] Turn the attached image into a 3-second video where the coupon stub lifts and tears. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "unfold-card": "[Image to video: Unfold Card] Turn the attached image into a 3-second video where one card widens and unfolds. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "scale-in": "[Image to video: Scale In] Turn the attached image into a 3-second video where the key element grows slightly as it appears. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "rotate-in": "[Image to video: Rotate In] Turn the attached image into a 3-second video where elements tilt slightly and settle back. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "pull-button": "[Image to video: Pull Button] Turn the attached image into a 3-second video where the button is drawn slightly toward the cursor. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "seats-left": "[Image to video: Seats Left] Turn the attached image into a 3-second video where seat dots turn off one by one. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "press": "[Image to video: Press] Turn the attached image into a 3-second video where the button shrinks slightly as if pressed. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "pulse": "[Image to video: Pulse] Turn the attached image into a 3-second video where the button pulses slightly. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "chat-rise": "[Image to video: Chat Button Rise] Turn the attached image into a 3-second video where the contact button rises in. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "bounce": "[Image to video: Bounce] Turn the attached image into a 3-second video where elements bounce lightly. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "marquee": "[Image to video: Marquee] Turn the attached image into a 3-second video where text flows sideways. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "before-after": "[Image to video: Before-After Slider] Turn the attached image into a 3-second video where the boundary slides left and right comparing before and after. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "count-up": "[Image to video: Count Up] Turn the attached image into a 3-second video where numbers count up quickly. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "reading-sweep": "[Image to video: Reading Sweep] Turn the attached image into a 3-second video where a highlight sweeps in reading order. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "review-stars": "[Image to video: Review Stars Fill] Turn the attached image into a 3-second video where stars fill from the left. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "sticky-swap": "[Image to video: Sticky Swap] Turn the attached image into a 3-second video where the description stays fixed while only the photo changes. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "tilt": "[Image to video: Tilt] Turn the attached image into a 3-second video where the card tilts slightly. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "menu-indicator": "[Image to video: Menu Indicator] Turn the attached image into a 3-second video where the indicator slides between tabs. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "underline": "[Image to video: Underline Grow] Turn the attached image into a 3-second video where an underline draws from the left. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "slide-in": "[Image to video: Slide In] Turn the attached image into a 3-second video where elements slide in from the side. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "slide-out": "[Image to video: Slide Out] Turn the attached image into a 3-second video where elements slide out to the side. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "fly-cart": "[Image to video: Fly to Cart] Turn the attached image into a 3-second video where the thumbnail flies to the cart. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "skeleton": "[Image to video: Skeleton Loading] Turn the attached image into a 3-second video where skeleton blocks shimmer in place. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "sink-out": "[Image to video: Sink Out] Turn the attached image into a 3-second video where elements sink down and disappear. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "accordion": "[Image to video: Accordion] Turn the attached image into a 3-second video where the answer expands smoothly. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "open-badge": "[Image to video: Open-Now Badge] Turn the attached image into a 3-second video where the open badge flips in. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "map-pin": "[Image to video: Map Pin Drop] Turn the attached image into a 3-second video where a map pin drops and sticks. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "progress": "[Image to video: Progress Bar] Turn the attached image into a 3-second video where a progress bar fills at the bottom. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "scale-out": "[Image to video: Scale Out] Turn the attached image into a 3-second video where elements shrink and disappear. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "toast": "[Image to video: Toast Notice] Turn the attached image into a 3-second video where the notice rises and fades away. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "fade-out": "[Image to video: Fade Out] Turn the attached image into a 3-second video where elements fade away smoothly. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first.", "shake": "[Image to video: Shake] Turn the attached image into a 3-second video where elements shake briefly. Keep the camera locked and do not distort text or faces. Before spending any credits, tell me the model, duration, and resolution first."};
+var IMG_PROMPTS={"letters": "[이미지→영상: 글자 하나씩 (Stagger Letters)] 첨부한 이미지를 제목 글자가 하나씩 나타나게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "letter-decode": "[이미지→영상: 글자 해독 (Letter Decode)] 첨부한 이미지를 글자가 섞이다 원래 글자로 정해지게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "word-swap": "[이미지→영상: 단어 갈아끼우기 (Word Swap)] 첨부한 이미지를 단어 하나가 굴러가며 바뀌게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "wave": "[이미지→영상: 물결 흔들기 (Wave)] 첨부한 이미지를 글자가 물결처럼 흔들리게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "line-draw": "[이미지→영상: 선 그어지기 (Line Draw)] 첨부한 이미지를 제목 아래 선이 그어지게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "reveal": "[이미지→영상: 스크롤 리빌 (Reveal on Scroll)] 첨부한 이미지를 요소가 아래에서 떠오르며 나타나게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "scroll-hint": "[이미지→영상: 스크롤 힌트 (Scroll Hint)] 첨부한 이미지를 화살표가 위아래로 움직이며 안내하게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "parallax": "[이미지→영상: 시차 이동 (Parallax)] 첨부한 이미지를 배경과 앞 요소가 다른 속도로 움직이게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "rise-up": "[이미지→영상: 아래서 떠오르기 (Rise Up)] 첨부한 이미지를 이미지 속 요소가 아래에서 살짝 떠오르게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "typewriter": "[이미지→영상: 타이핑 (Typewriter)] 첨부한 이미지를 제목이 한 글자씩 써지게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "fade-in": "[이미지→영상: 페이드 인 (Fade In)] 첨부한 이미지를 이미지 전체가 부드럽게 밝아지며 나타나게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "blur-in": "[이미지→영상: 흐림 풀리기 (Blur In)] 첨부한 이미지를 흐릿하던 이미지가 또렷해지게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "price-stamp": "[이미지→영상: 가격 스탬프 (Price Stamp)] 첨부한 이미지를 가격 배지가 도장처럼 찍히게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "shine": "[이미지→영상: 반짝임 지나가기 (Shine Sweep)] 첨부한 이미지를 빛줄기가 이미지 위를 한 번 지나가게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "flip": "[이미지→영상: 카드 뒤집기 (Flip Card)] 첨부한 이미지를 카드가 뒤집히게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "coupon-tear": "[이미지→영상: 쿠폰 뜯기 (Coupon Tear)] 첨부한 이미지를 쿠폰 조각이 들리며 뜯기게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "unfold-card": "[이미지→영상: 펼침 카드 (Unfold Card)] 첨부한 이미지를 카드 하나가 넓어지며 펼쳐지게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "scale-in": "[이미지→영상: 확대 등장 (Scale In)] 첨부한 이미지를 핵심 요소가 살짝 커지며 나타나게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "rotate-in": "[이미지→영상: 회전 등장 (Rotate In)] 첨부한 이미지를 요소가 살짝 기울었다 제자리로 돌아오게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "pull-button": "[이미지→영상: 끌어당기는 버튼 (Pull Button)] 첨부한 이미지를 버튼이 커서 쪽으로 살짝 끌려오게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "seats-left": "[이미지→영상: 남은 자리 (Seats Left)] 첨부한 이미지를 자리 점이 하나씩 꺼지게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "press": "[이미지→영상: 눌림 효과 (Press)] 첨부한 이미지를 버튼이 눌리는 느낌으로 살짝 줄어들게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "pulse": "[이미지→영상: 맥박 뛰기 (Pulse)] 첨부한 이미지를 버튼이 맥박처럼 살짝 커졌다 돌아오게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "chat-rise": "[이미지→영상: 문의 버튼 떠오르기 (Chat Button Rise)] 첨부한 이미지를 문의 버튼이 떠오르며 나타나게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "bounce": "[이미지→영상: 통통 튀기 (Bounce)] 첨부한 이미지를 요소가 가볍게 통통 튀게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "marquee": "[이미지→영상: 마퀴 흐름 (Marquee)] 첨부한 이미지를 문구가 옆으로 흐르게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "before-after": "[이미지→영상: 비포애프터 슬라이더 (Before-After Slider)] 첨부한 이미지를 경계선이 좌우로 움직이며 전후가 비교되게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "count-up": "[이미지→영상: 숫자 카운트업 (Count Up)] 첨부한 이미지를 숫자가 빠르게 올라가게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "reading-sweep": "[이미지→영상: 읽기 따라가기 (Reading Sweep)] 첨부한 이미지를 문장 강조가 읽는 순서대로 지나가게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "review-stars": "[이미지→영상: 후기 별 채우기 (Review Stars Fill)] 첨부한 이미지를 별이 왼쪽부터 채워지게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "sticky-swap": "[이미지→영상: 고정 후 교체 (Sticky Swap)] 첨부한 이미지를 설명 요소는 고정되고 사진만 바뀌게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "tilt": "[이미지→영상: 기울어 강조 (Tilt)] 첨부한 이미지를 카드가 살짝 기울어지게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "menu-indicator": "[이미지→영상: 메뉴 표시 이동 (Menu Indicator)] 첨부한 이미지를 표시 막대가 탭 사이를 미끄러져 이동하게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "underline": "[이미지→영상: 밑줄 그어지기 (Underline Grow)] 첨부한 이미지를 밑줄이 왼쪽에서 그어지게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "slide-in": "[이미지→영상: 옆에서 밀려오기 (Slide In)] 첨부한 이미지를 요소가 옆에서 밀려 들어오게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "slide-out": "[이미지→영상: 옆으로 밀려 나가기 (Slide Out)] 첨부한 이미지를 요소가 옆으로 밀려 나가게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "fly-cart": "[이미지→영상: 장바구니로 날아가기 (Fly to Cart)] 첨부한 이미지를 상품 썸네일이 장바구니로 날아가게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "skeleton": "[이미지→영상: 스켈레톤 로딩 (Skeleton Loading)] 첨부한 이미지를 회색 뼈대 블록이 반짝이며 자리를 잡게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "sink-out": "[이미지→영상: 아래로 사라지기 (Sink Out)] 첨부한 이미지를 요소가 아래로 내려가며 사라지게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "accordion": "[이미지→영상: 아코디언 펼치기 (Accordion)] 첨부한 이미지를 답변이 부드럽게 펼쳐지게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "open-badge": "[이미지→영상: 영업중 배지 (Open-Now Badge)] 첨부한 이미지를 영업중 배지가 뒤집히며 나타나게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "map-pin": "[이미지→영상: 지도 핀 떨어지기 (Map Pin Drop)] 첨부한 이미지를 지도 핀이 떨어져 꽂히게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "progress": "[이미지→영상: 진행 막대 (Progress Bar)] 첨부한 이미지를 아래 진행 막대가 차오르게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "scale-out": "[이미지→영상: 축소 퇴장 (Scale Out)] 첨부한 이미지를 요소가 작아지며 사라지게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "toast": "[이미지→영상: 토스트 알림 (Toast Notice)] 첨부한 이미지를 알림이 아래에서 떠올라 사라지게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "fade-out": "[이미지→영상: 페이드 아웃 (Fade Out)] 첨부한 이미지를 요소가 부드럽게 사라지게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘.", "shake": "[이미지→영상: 흔들기 (Shake)] 첨부한 이미지를 요소가 짧게 흔들리게 3초 영상으로 만들어줘. 카메라는 고정하고, 글자와 얼굴은 변형하지 말아줘. 크레딧을 쓰기 전에 모델·길이·해상도를 먼저 알려줘."};
+var NAMES={"letters": "글자 하나씩", "letter-decode": "글자 해독", "word-swap": "단어 갈아끼우기", "wave": "물결 흔들기", "line-draw": "선 그어지기", "reveal": "스크롤 리빌", "scroll-hint": "스크롤 힌트", "parallax": "시차 이동", "rise-up": "아래서 떠오르기", "typewriter": "타이핑", "fade-in": "페이드 인", "blur-in": "흐림 풀리기", "price-stamp": "가격 스탬프", "shine": "반짝임 지나가기", "flip": "카드 뒤집기", "coupon-tear": "쿠폰 뜯기", "unfold-card": "펼침 카드", "scale-in": "확대 등장", "rotate-in": "회전 등장", "pull-button": "끌어당기는 버튼", "seats-left": "남은 자리", "press": "눌림 효과", "pulse": "맥박 뛰기", "chat-rise": "문의 버튼 떠오르기", "bounce": "통통 튀기", "marquee": "마퀴 흐름", "before-after": "비포애프터 슬라이더", "count-up": "숫자 카운트업", "reading-sweep": "읽기 따라가기", "review-stars": "후기 별 채우기", "sticky-swap": "고정 후 교체", "tilt": "기울어 강조", "menu-indicator": "메뉴 표시 이동", "underline": "밑줄 그어지기", "slide-in": "옆에서 밀려오기", "slide-out": "옆으로 밀려 나가기", "fly-cart": "장바구니로 날아가기", "skeleton": "스켈레톤 로딩", "sink-out": "아래로 사라지기", "accordion": "아코디언 펼치기", "open-badge": "영업중 배지", "map-pin": "지도 핀 떨어지기", "progress": "진행 막대", "scale-out": "축소 퇴장", "toast": "토스트 알림", "fade-out": "페이드 아웃", "shake": "흔들기"};
+var $=function(id){return document.getElementById(id)};
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},2200)}
+function copyText(txt,msg){
+  function done(){toast(msg||"프롬프트를 복사했어요")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback()})}
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done()}
+}
+/* 데모 초기화 — 스테이지 단위로 묶어 재생 시 다시 실행할 수 있게 한다 */
+var stageTimers=new WeakMap();
+function stageTimer(stage,fn,ms){var id=setInterval(fn,ms);var arr=stageTimers.get(stage)||[];arr.push(id);stageTimers.set(stage,arr);return id}
+function clearStageTimers(stage){(stageTimers.get(stage)||[]).forEach(clearInterval);stageTimers.delete(stage)}
+function runCount(el){
+  var target=parseInt(el.getAttribute("data-target"),10)||0,t0=null;
+  function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1200);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step);
+}
+var CHARS="가나다라마바사아자차카타파하0123456789";
+function initStage(stage){
+  /* 글자 분리 데모 */
+  stage.querySelectorAll(".letters-demo,.wave-demo").forEach(function(el){
+    var txt=el.textContent;el.textContent="";
+    txt.split("").forEach(function(ch,i){var sp=document.createElement("span");sp.textContent=ch===" "?" ":ch;sp.style.animationDelay=(i*0.07)+"s";el.appendChild(sp)});
+  });
+  /* 숫자 카운트업 */
+  stage.querySelectorAll(".count-num").forEach(function(el){runCount(el);stageTimer(stage,function(){runCount(el)},3400)});
+  /* 글자 해독 */
+  stage.querySelectorAll(".decode-demo").forEach(function(el){
+    var target=el.getAttribute("data-text");
+    function run(){
+      var frame=0;
+      var iv=setInterval(function(){
+        frame++;
+        el.textContent=target.split("").map(function(ch,i){return i<frame/2?ch:CHARS[Math.floor(Math.random()*CHARS.length)]}).join("");
+        if(frame/2>=target.length){el.textContent=target;clearInterval(iv)}
+      },50);
+    }
+    run();stageTimer(stage,run,3400);
+  });
+  /* 비포애프터 슬라이더 */
+  stage.querySelectorAll(".ba-range").forEach(function(r){
+    function upd(){var w=r.closest(".ba-wrap");w.querySelector(".ba-before").style.clipPath="inset(0 "+(100-r.value)+"% 0 0)"}
+    r.addEventListener("input",upd);upd();
+  });
+  /* 남은 자리 점 */
+  stage.querySelectorAll(".seatdots").forEach(function(el){
+    var n=5;el.innerHTML="<i></i><i></i><i></i><i></i><i></i>";
+    function paint(){el.querySelectorAll("i").forEach(function(d,i){d.classList.toggle("off",i>=n)});var lab=el.parentNode.querySelector(".seatlabel");if(lab)lab.textContent=n>0?"남은 자리 "+n:"마감"}
+    paint();stageTimer(stage,function(){n=n<=0?5:n-1;paint()},1400);
+  });
+  /* 후기 별 채우기 */
+  stage.querySelectorAll(".starfill").forEach(function(el){
+    el.innerHTML="<i>★</i><i>★</i><i>★</i><i>★</i><i>★</i>";
+    var stars=el.querySelectorAll("i");
+    function run(){stars.forEach(function(s){s.classList.remove("on")});stars.forEach(function(s,i){if(i<5)setTimeout(function(){s.classList.add("on")},180*(i+1))})}
+    run();stageTimer(stage,run,3200);
+  });
+  /* 타이핑 */
+  stage.querySelectorAll(".type-demo").forEach(function(el){
+    var txt=el.getAttribute("data-text");
+    function run(){el.textContent="";var i=0;var iv=setInterval(function(){i++;el.textContent=txt.slice(0,i);if(i>=txt.length)clearInterval(iv)},110)}
+    run();stageTimer(stage,run,3600);
+  });
+  /* 아코디언 */
+  stage.querySelectorAll(".acc-q").forEach(function(q){
+    q.addEventListener("click",function(){
+      var acc=q.closest(".acc");var a=q.nextElementSibling;var was=a.classList.contains("on");
+      acc.querySelectorAll(".acc-a").forEach(function(x){x.classList.remove("on")});
+      acc.querySelectorAll(".acc-q").forEach(function(x){x.classList.remove("on")});
+      if(!was){a.classList.add("on");q.classList.add("on")}
+    });
+  });
+  /* 메뉴 표시 이동 */
+  stage.querySelectorAll(".menutabs").forEach(function(wrap){
+    var bar=wrap.querySelector(".mtab-bar");var tabs=wrap.querySelectorAll(".mtab");
+    function move(t){bar.style.left=t.offsetLeft+"px";bar.style.width=t.offsetWidth+"px";tabs.forEach(function(x){x.classList.remove("on")});t.classList.add("on")}
+    tabs.forEach(function(t){t.addEventListener("click",function(){move(t)})});
+    if(tabs.length)move(tabs[0]);
+  });
+  /* 끌어당기는 버튼 */
+  stage.querySelectorAll(".fx-pull-button .demo-btn").forEach(function(btn){
+    btn.addEventListener("mousemove",function(e){var r=btn.getBoundingClientRect();var x=(e.clientX-r.left-r.width/2)/r.width*12;var y=(e.clientY-r.top-r.height/2)/r.height*8;btn.style.transform="translate("+x+"px,"+y+"px)"});
+    btn.addEventListener("mouseleave",function(){btn.style.transform=""});
+  });
+  /* 펼침 카드 */
+  stage.querySelectorAll(".ufcard").forEach(function(c){c.addEventListener("click",function(){c.parentNode.querySelectorAll(".ufcard").forEach(function(x){x.classList.remove("on")});c.classList.add("on")})});
+}
+document.querySelectorAll(".fx-stage").forEach(initStage);
+/* 복사·재생·즐겨찾기 */
+var favs={};try{favs=JSON.parse(localStorage.getItem("motion-dict.favs")||"{}")}catch(e){}
+function paintFavs(){document.querySelectorAll("[data-fav]").forEach(function(b){b.classList.toggle("on",!!favs[b.getAttribute("data-fav")])})}
+paintFavs();
+document.addEventListener("click",function(e){
+  var ic=e.target.closest("[data-imgcopy]");
+  if(ic){copyText(IMG_PROMPTS[ic.getAttribute("data-imgcopy")],"이미지 움직이기 프롬프트를 복사했어요");return}
+  var ce=e.target.closest("[data-copy-en]");
+  if(ce){copyText(PROMPTS_EN[ce.getAttribute("data-copy-en")],"English prompt copied");return}
+  var cp=e.target.closest("[data-copy]");
+  if(cp){copyText(PROMPTS[cp.getAttribute("data-copy")]);return}
+  var rp=e.target.closest("[data-replay]");
+  if(rp){var card=rp.closest(".fx-card");var st=card.querySelector(".fx-stage");clearStageTimers(st);var clone=st.cloneNode(true);st.replaceWith(clone);
+    initStage(clone);
+    toast("다시 재생해요");return}
+  var fv=e.target.closest("[data-fav]");
+  if(fv){var id=fv.getAttribute("data-fav");favs[id]=!favs[id];try{localStorage.setItem("motion-dict.favs",JSON.stringify(favs))}catch(err){}paintFavs();applyFilter();return}
+  var pr=e.target.closest("[data-pair]");
+  if(pr){var parts=pr.getAttribute("data-pair").split("+");$("selA").value=parts[0];$("selB").value=parts[1];renderCombo();document.getElementById("builder").scrollIntoView({behavior:"smooth"});return}
+});
+/* 필터·검색 */
+var curCat="전체";var curScen="전체 상황";
+function applyFilter(){
+  var q=($("q").value||"").trim().toLowerCase();var n=0;
+  document.querySelectorAll(".fx-card").forEach(function(card){
+    var okCat=curCat==="전체"||card.getAttribute("data-cat")===curCat||(curCat==="즐겨찾기"&&favs[card.getAttribute("data-id")]);
+    var okScen=curScen==="전체 상황"||(card.getAttribute("data-scenarios")||"").split(",").indexOf(curScen)!==-1;
+    var okQ=!q||card.getAttribute("data-search").toLowerCase().indexOf(q)!==-1;
+    var show=okCat&&okScen&&okQ;card.style.display=show?"":"none";if(show)n++;
+  });
+  $("countNote").textContent=n+"개 효과를 보여주고 있어요. 카드를 눌러 움직임을 확인하고 프롬프트를 복사하세요.";
+}
+document.querySelectorAll(".cat-btn:not(.scen-btn)").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".cat-btn:not(.scen-btn)").forEach(function(x){x.classList.remove("on")});b.classList.add("on");curCat=b.getAttribute("data-cat");applyFilter()})});
+document.querySelectorAll(".scen-btn").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".scen-btn").forEach(function(x){x.classList.remove("on")});b.classList.add("on");curScen=b.getAttribute("data-scen");applyFilter()})});
+$("q").addEventListener("input",applyFilter);
+applyFilter();
+/* 조합 만들기 */
+function comboText(){
+  var a=$("selA").value,b=$("selB").value;
+  return "[모션 조합: "+NAMES[a]+" + "+NAMES[b]+"] 먼저 "+NAMES[a]+" 효과를 재생하고, 이어서 "+NAMES[b]+" 효과를 재생해줘. 두 효과가 겹치지 않게 순서를 나눠주고, 전체 재생은 2초를 넘기지 말아줘.\n\n1) "+PROMPTS[a]+"\n2) "+PROMPTS[b];
+}
+function renderCombo(){
+  $("comboPrompt").value=comboText();
+  var stage=$("comboStage");stage.querySelectorAll(".fx-stage").forEach(clearStageTimers);stage.innerHTML="";
+  var srcA=document.querySelector('[data-id="'+$("selA").value+'"] .fx-stage');
+  var srcB=document.querySelector('[data-id="'+$("selB").value+'"] .fx-stage');
+  var wrap=document.createElement("div");wrap.style.cssText="display:flex;gap:14px;align-items:center";
+  if(srcA)wrap.appendChild(srcA.cloneNode(true));
+  var plus=document.createElement("span");plus.textContent="+";plus.style.cssText="font-size:20px;font-weight:800;color:#C8432B";wrap.appendChild(plus);
+  if(srcB)wrap.appendChild(srcB.cloneNode(true));
+  wrap.querySelectorAll(".fx-stage").forEach(function(s){s.style.cssText="height:auto;border:0;background:transparent"});
+  stage.appendChild(wrap);
+  wrap.querySelectorAll(".fx-stage").forEach(initStage);
+}
+$("selA").addEventListener("change",renderCombo);
+$("selB").addEventListener("change",renderCombo);
+$("selB").value="shine";
+renderCombo();
+$("comboCopy").addEventListener("click",function(){copyText(comboText(),"조합 프롬프트를 복사했어요")});
+</script>
+</body>
+</html>

@@ -1,0 +1,1113 @@
+{
+  "categories": [
+    "등장",
+    "퇴장",
+    "강조",
+    "스크롤",
+    "호버·클릭",
+    "숫자·텍스트"
+  ],
+  "effects": [
+    {
+      "id": "letters",
+      "category": "등장",
+      "name_ko": "글자 하나씩",
+      "term_en": "Stagger Letters",
+      "when_ko": "짧은 제목을 한 글자씩 읽히게 할 때",
+      "demo": "text",
+      "prompt_ko": "제목을 한 글자씩 0.04초 간격으로 아래에서 떠오르며 나타나게 해줘. 긴 문장에는 쓰지 말고 짧은 제목에만 적용해줘.",
+      "prompt_en": "Make the heading letters rise one by one with a 0.04s stagger. Apply only to short headings, not long sentences.",
+      "pairs": [
+        "line-draw",
+        "fade-in"
+      ],
+      "image_tip_ko": "정지 이미지에서는 글자 크기를 차례로 키워 리듬을 만듭니다.",
+      "image_motion_ko": "제목 글자가 하나씩 나타나게",
+      "image_motion_en": "heading letters appear one by one",
+      "scenarios": [
+        "첫인상"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "letter-decode",
+      "category": "숫자·텍스트",
+      "name_ko": "글자 해독",
+      "term_en": "Letter Decode",
+      "when_ko": "제목이 글자가 섞이다 정해지는 느낌일 때",
+      "demo": "text",
+      "prompt_ko": "제목 글자가 무작위 문자로 섞이다가 왼쪽부터 차례로 원래 글자로 정해지게 해줘. 전체 0.8초로 짧게 해줘.",
+      "prompt_en": "Shuffle the heading letters into random characters, then resolve them into the original text from the left. Keep it short: 0.8s total.",
+      "pairs": [
+        "word-swap",
+        "letters"
+      ],
+      "image_tip_ko": "정지 이미지에서는 글자 일부를 흐리게 해 해독되는 느낌을 냅니다.",
+      "image_motion_ko": "글자가 섞이다 원래 글자로 정해지게",
+      "image_motion_en": "letters shuffle then settle",
+      "scenarios": [
+        "첫인상"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "word-swap",
+      "category": "숫자·텍스트",
+      "name_ko": "단어 갈아끼우기",
+      "term_en": "Word Swap",
+      "when_ko": "제목 속 단어만 바뀌며 여러 말을 전할 때",
+      "demo": "text",
+      "prompt_ko": "제목 속 한 단어가 위로 굴러가며 다음 단어로 바뀌게 해줘. 단어마다 1.8초씩 보여주고 세 개까지만 돌려줘.",
+      "prompt_en": "Swap one word in the heading upward to the next word. Show each word for 1.8s, cycle at most three words.",
+      "pairs": [
+        "letter-decode",
+        "letters"
+      ],
+      "image_tip_ko": "정지 이미지에서는 단어 하나만 강조색으로 바꿔 같은 역할을 합니다.",
+      "image_motion_ko": "단어 하나가 굴러가며 바뀌게",
+      "image_motion_en": "one word swaps upward",
+      "scenarios": [
+        "첫인상"
+      ],
+      "industries": [
+        "미용·뷰티",
+        "음식점·카페"
+      ]
+    },
+    {
+      "id": "wave",
+      "category": "강조",
+      "name_ko": "물결 흔들기",
+      "term_en": "Wave",
+      "when_ko": "제목 글자가 물결처럼 움직일 때",
+      "demo": "text",
+      "prompt_ko": "제목 글자들이 왼쪽부터 차례로 6px씩 올랐다 내려오는 물결 움직임을 1.2초 동안 한 번 재생하게 해줘.",
+      "prompt_en": "Make the heading letters rise 6px one after another in a wave, playing once over 1.2s.",
+      "pairs": [
+        "letters",
+        "bounce"
+      ],
+      "image_tip_ko": "정지 이미지에서는 글자 높낮이를 물결처럼 어긋나게 배치합니다.",
+      "image_motion_ko": "글자가 물결처럼 흔들리게",
+      "image_motion_en": "letters ripple like a wave",
+      "scenarios": [
+        "첫인상"
+      ],
+      "industries": [
+        "음식점·카페",
+        "미용·뷰티"
+      ]
+    },
+    {
+      "id": "line-draw",
+      "category": "등장",
+      "name_ko": "선 그어지기",
+      "term_en": "Line Draw",
+      "when_ko": "제목 아래 강조선이 그어질 때",
+      "demo": "text",
+      "prompt_ko": "제목 아래 가로선이 왼쪽에서 오른쪽으로 0.6초 동안 그어지게 해줘. 선 굵기는 3px, 색은 브랜드 강조색으로 해줘.",
+      "prompt_en": "Draw a horizontal line under the heading from left to right over 0.6s. Line weight 3px, color: brand accent.",
+      "pairs": [
+        "letters",
+        "rise-up"
+      ],
+      "image_tip_ko": "정지 이미지에서는 제목 아래 강조선을 직접 그어 넣습니다.",
+      "image_motion_ko": "제목 아래 선이 그어지게",
+      "image_motion_en": "a line draws itself under the heading",
+      "scenarios": [
+        "첫인상"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "reveal",
+      "category": "스크롤",
+      "name_ko": "스크롤 리빌",
+      "term_en": "Reveal on Scroll",
+      "when_ko": "스크롤할 때 섹션이 차례로 나타날 때",
+      "demo": "card",
+      "prompt_ko": "요소가 화면에 들어오는 순간 아래 20px에서 떠오르며 나타나게 해줘. 한 번 나타난 뒤에는 다시 숨기지 말아줘.",
+      "prompt_en": "When the element enters the viewport, make it rise from 20px below and fade in. Once shown, do not hide it again.",
+      "pairs": [
+        "parallax",
+        "rise-up"
+      ],
+      "image_tip_ko": "정지 이미지에서는 위에서 아래로 읽히는 순서 배치가 같은 역할을 합니다.",
+      "image_motion_ko": "요소가 아래에서 떠오르며 나타나게",
+      "image_motion_en": "elements rise into view",
+      "scenarios": [
+        "첫인상"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "scroll-hint",
+      "category": "스크롤",
+      "name_ko": "스크롤 힌트",
+      "term_en": "Scroll Hint",
+      "when_ko": "아래에 내용이 더 있음을 알려줄 때",
+      "demo": "text",
+      "prompt_ko": "첫 화면 아래쪽에 화살표가 1.4초 간격으로 위아래로 움직이며 스크롤을 안내하게 해줘. 사용자가 스크롤을 시작하면 힌트는 사라지게 해줘.",
+      "prompt_en": "Bounce a small arrow up and down every 1.4s at the bottom of the first screen to hint at scrolling. Hide the hint once the user starts scrolling.",
+      "pairs": [
+        "bounce",
+        "fade-out"
+      ],
+      "scenarios": [
+        "첫인상"
+      ],
+      "industries": [
+        "공통"
+      ],
+      "image_tip_ko": "정지 이미지에서는 첫 화면 아래에 화살표와 '아래로' 문구를 함께 둡니다.",
+      "image_motion_ko": "화살표가 위아래로 움직이며 안내하게",
+      "image_motion_en": "an arrow bounces to hint at scrolling"
+    },
+    {
+      "id": "parallax",
+      "category": "스크롤",
+      "name_ko": "시차 이동",
+      "term_en": "Parallax",
+      "when_ko": "배경 사진과 문구가 다른 속도로 움직일 때",
+      "demo": "card",
+      "prompt_ko": "스크롤할 때 배경 이미지는 문구보다 느리게 움직이게 해줘. 속도 차이는 작게 해서 어지럽지 않게 해줘.",
+      "prompt_en": "On scroll, move the background image slower than the text. Keep the speed difference small so it does not feel dizzying.",
+      "pairs": [
+        "reveal",
+        "marquee"
+      ],
+      "image_tip_ko": "정지 이미지에서는 배경과 앞 요소를 겹쳐 깊이감을 만듭니다.",
+      "image_motion_ko": "배경과 앞 요소가 다른 속도로 움직이게",
+      "image_motion_en": "background and foreground move at different speeds",
+      "scenarios": [
+        "첫인상"
+      ],
+      "industries": [
+        "음식점·카페",
+        "미용·뷰티"
+      ]
+    },
+    {
+      "id": "rise-up",
+      "category": "등장",
+      "name_ko": "아래서 떠오르기",
+      "term_en": "Rise Up",
+      "when_ko": "히어로 문구와 카드가 차례로 올라올 때",
+      "demo": "card",
+      "prompt_ko": "요소가 아래 24px 지점에서 제자리로 0.6초 동안 ease-out으로 떠오르며 나타나게 해줘. 여러 개면 0.08초 간격으로 차례로 재생해줘.",
+      "prompt_en": "Make the element rise from 24px below into place over 0.6s with ease-out. If there are several, play them in sequence with a 0.08s stagger.",
+      "pairs": [
+        "shine",
+        "fade-in"
+      ],
+      "image_tip_ko": "정지 이미지에서는 제목을 아래쪽에 두고 위쪽 여백을 비워 상승감을 만듭니다.",
+      "image_motion_ko": "이미지 속 요소가 아래에서 살짝 떠오르게",
+      "image_motion_en": "elements rise slightly from below",
+      "scenarios": [
+        "첫인상"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "typewriter",
+      "category": "숫자·텍스트",
+      "name_ko": "타이핑",
+      "term_en": "Typewriter",
+      "when_ko": "히어로 문구를 한 글자씩 써 내려가는 느낌으로 보여줄 때",
+      "demo": "text",
+      "prompt_ko": "제목이 한 글자씩 0.06초 간격으로 써지고 끝에 커서가 깜빡이게 해줘. 다 쓰면 커서는 2초 뒤 사라지게 하고, 긴 문장에는 쓰지 말아줘.",
+      "prompt_en": "Type the heading letter by letter at 0.06s intervals with a blinking cursor at the end. Hide the cursor 2s after finishing, and avoid long sentences.",
+      "pairs": [
+        "letters",
+        "line-draw"
+      ],
+      "scenarios": [
+        "첫인상"
+      ],
+      "industries": [
+        "공통"
+      ],
+      "image_tip_ko": "정지 이미지에서는 제목 끝 커서 막대를 그려 써 내려가는 느낌을 냅니다.",
+      "image_motion_ko": "제목이 한 글자씩 써지게",
+      "image_motion_en": "the heading types out letter by letter"
+    },
+    {
+      "id": "fade-in",
+      "category": "등장",
+      "name_ko": "페이드 인",
+      "term_en": "Fade In",
+      "when_ko": "섹션 제목이나 문장이 조용히 나타날 때",
+      "demo": "text",
+      "prompt_ko": "요소가 투명도 0에서 1로 0.6초 동안 부드럽게 나타나게 해줘. 움직임은 없이 투명도만 바꿔줘.",
+      "prompt_en": "Make the element appear smoothly over 0.6s, opacity from 0 to 1. No movement — change opacity only.",
+      "pairs": [
+        "rise-up",
+        "blur-in"
+      ],
+      "image_tip_ko": "정지 이미지에서는 밝고 또렷한 제목 대비로 같은 느낌을 냅니다.",
+      "image_motion_ko": "이미지 전체가 부드럽게 밝아지며 나타나게",
+      "image_motion_en": "the whole image brightens smoothly into view",
+      "scenarios": [
+        "첫인상"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "blur-in",
+      "category": "등장",
+      "name_ko": "흐림 풀리기",
+      "term_en": "Blur In",
+      "when_ko": "사진 위에 문구가 또렷해지며 나타날 때",
+      "demo": "text",
+      "prompt_ko": "요소가 흐릿한 상태(blur 8px)에서 또렷해지며 0.7초 동안 나타나게 해줘. 투명도도 함께 올려줘.",
+      "prompt_en": "Make the element sharpen from blur(8px) over 0.7s while its opacity rises.",
+      "pairs": [
+        "fade-in",
+        "rise-up"
+      ],
+      "image_tip_ko": "정지 이미지에서는 배경을 흐리게 하고 제목만 또렷하게 해 같은 효과를 냅니다.",
+      "image_motion_ko": "흐릿하던 이미지가 또렷해지게",
+      "image_motion_en": "the blurry image sharpens",
+      "scenarios": [
+        "첫인상"
+      ],
+      "industries": [
+        "미용·뷰티",
+        "음식점·카페"
+      ]
+    },
+    {
+      "id": "price-stamp",
+      "category": "강조",
+      "name_ko": "가격 스탬프",
+      "term_en": "Price Stamp",
+      "when_ko": "할인 가격이나 혜택을 도장처럼 찍어 보여줄 때",
+      "demo": "card",
+      "prompt_ko": "가격 배지가 도장처럼 1.4배 크기에서 1배로 찍히며 -4도 기울어지게 해줘. 찍히는 순간 0.25초, 이후에는 가만히 있게 해줘.",
+      "prompt_en": "Make the price badge stamp in from 1.4x to 1x with a -4deg tilt over 0.25s, then stay still.",
+      "pairs": [
+        "scale-in",
+        "shine"
+      ],
+      "scenarios": [
+        "가격·혜택"
+      ],
+      "industries": [
+        "쇼핑·판매",
+        "음식점·카페"
+      ],
+      "image_tip_ko": "정지 이미지에서는 가격 숫자를 기울인 배지 안에 넣어 찍힌 느낌을 냅니다.",
+      "image_motion_ko": "가격 배지가 도장처럼 찍히게",
+      "image_motion_en": "the price badge stamps in"
+    },
+    {
+      "id": "shine",
+      "category": "강조",
+      "name_ko": "반짝임 지나가기",
+      "term_en": "Shine Sweep",
+      "when_ko": "가격표나 대표 상품을 돋보이게 할 때",
+      "demo": "card",
+      "prompt_ko": "카드 위로 빛줄기가 왼쪽에서 오른쪽으로 0.9초 동안 한 번 지나가게 해줘. 글자가 가려지지 않게 빛은 옅게 해줘.",
+      "prompt_en": "Sweep a band of light across the card from left to right once over 0.9s. Keep the light faint so text stays readable.",
+      "pairs": [
+        "rise-up",
+        "scale-in"
+      ],
+      "image_tip_ko": "정지 이미지에서는 대각선 빛 그라데이션을 옅게 얹어 반짝임을 표현합니다.",
+      "image_motion_ko": "빛줄기가 이미지 위를 한 번 지나가게",
+      "image_motion_en": "a band of light sweeps across once",
+      "scenarios": [
+        "가격·혜택"
+      ],
+      "industries": [
+        "쇼핑·판매",
+        "미용·뷰티"
+      ]
+    },
+    {
+      "id": "flip",
+      "category": "호버·클릭",
+      "name_ko": "카드 뒤집기",
+      "term_en": "Flip Card",
+      "when_ko": "카드 앞뒤로 정보를 나눠 보여줄 때",
+      "demo": "card",
+      "prompt_ko": "카드에 마우스를 올리거나 누르면 가로축으로 뒤집혀 뒷면 내용이 보이게 해줘. 뒤집기는 0.6초로 해줘.",
+      "prompt_en": "On hover or tap, flip the card on its horizontal axis to reveal the back. Flip duration 0.6s.",
+      "pairs": [
+        "unfold-card",
+        "shine"
+      ],
+      "image_tip_ko": "정지 이미지에서는 앞뒤를 나란히 보여주는 2단 카드로 표현합니다.",
+      "image_motion_ko": "카드가 뒤집히게",
+      "image_motion_en": "the card flips over",
+      "scenarios": [
+        "가격·혜택"
+      ],
+      "industries": [
+        "쇼핑·판매",
+        "학원·교육"
+      ]
+    },
+    {
+      "id": "coupon-tear",
+      "category": "강조",
+      "name_ko": "쿠폰 뜯기",
+      "term_en": "Coupon Tear",
+      "when_ko": "쿠폰 혜택을 뜯어 쓰는 느낌으로 보여줄 때",
+      "demo": "card",
+      "prompt_ko": "쿠폰 카드 오른쪽 절취선이 점선으로 보이고, 누르면 쿠폰 조각이 살짝 들리며 뜯기는 느낌으로 기울어지게 해줘. 실제 쿠폰 코드 복사는 따로 버튼으로 분리해줘.",
+      "prompt_en": "Show a dashed tear line on the coupon card; on tap, tilt the coupon stub slightly as if tearing. Keep the copy-code action as a separate button.",
+      "pairs": [
+        "tilt",
+        "press"
+      ],
+      "scenarios": [
+        "가격·혜택"
+      ],
+      "industries": [
+        "쇼핑·판매",
+        "음식점·카페"
+      ],
+      "image_tip_ko": "정지 이미지에서는 절취선 점선과 가위 표시로 뜯는 느낌을 냅니다.",
+      "image_motion_ko": "쿠폰 조각이 들리며 뜯기게",
+      "image_motion_en": "the coupon stub lifts and tears"
+    },
+    {
+      "id": "unfold-card",
+      "category": "호버·클릭",
+      "name_ko": "펼침 카드",
+      "term_en": "Unfold Card",
+      "when_ko": "여러 카드 중 하나를 크게 보여줄 때",
+      "demo": "card",
+      "prompt_ko": "카드를 누르면 그 카드만 넓어지며 자세한 내용이 펼쳐지게 해줘. 나머지 카드는 좁아지되 사라지지 않게 해줘.",
+      "prompt_en": "When a card is clicked, expand only that card to reveal details. The others narrow but do not disappear.",
+      "pairs": [
+        "tilt",
+        "flip"
+      ],
+      "image_tip_ko": "정지 이미지에서는 핵심 카드만 크게 키운 비대칭 배치로 표현합니다.",
+      "image_motion_ko": "카드 하나가 넓어지며 펼쳐지게",
+      "image_motion_en": "one card widens and unfolds",
+      "scenarios": [
+        "가격·혜택"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "scale-in",
+      "category": "등장",
+      "name_ko": "확대 등장",
+      "term_en": "Scale In",
+      "when_ko": "버튼이나 가격표가 주목받으며 나타날 때",
+      "demo": "btn",
+      "prompt_ko": "요소가 0.85배 크기에서 1배로 0.45초 동안 커지며 나타나게 해줘. 중심을 기준으로 커지게 해줘.",
+      "prompt_en": "Make the element grow from 0.85x to 1x over 0.45s. Scale from the center.",
+      "pairs": [
+        "pulse",
+        "shine"
+      ],
+      "image_tip_ko": "정지 이미지에서는 핵심 요소를 크게 키워 주목도를 만듭니다.",
+      "image_motion_ko": "핵심 요소가 살짝 커지며 나타나게",
+      "image_motion_en": "the key element grows slightly as it appears",
+      "scenarios": [
+        "가격·혜택"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "rotate-in",
+      "category": "등장",
+      "name_ko": "회전 등장",
+      "term_en": "Rotate In",
+      "when_ko": "스티커나 배지처럼 가벼운 요소가 나타날 때",
+      "demo": "card",
+      "prompt_ko": "요소가 -6도 기울어진 상태에서 0도로 돌아오며 0.5초 동안 나타나게 해줘. 과하게 돌지 않게 해줘.",
+      "prompt_en": "Make the element return from a -6deg tilt to 0deg over 0.5s. Keep the rotation subtle.",
+      "pairs": [
+        "bounce",
+        "scale-in"
+      ],
+      "image_tip_ko": "정지 이미지에서는 스티커 요소를 살짝 기울여 붙인 느낌을 냅니다.",
+      "image_motion_ko": "요소가 살짝 기울었다 제자리로 돌아오게",
+      "image_motion_en": "elements tilt slightly and settle back",
+      "scenarios": [
+        "가격·혜택"
+      ],
+      "industries": [
+        "쇼핑·판매"
+      ]
+    },
+    {
+      "id": "pull-button",
+      "category": "호버·클릭",
+      "name_ko": "끌어당기는 버튼",
+      "term_en": "Pull Button",
+      "when_ko": "메인 버튼이 마우스를 끌어당기듯 움직일 때",
+      "demo": "btn",
+      "prompt_ko": "버튼이 마우스 커서 방향으로 최대 6px까지 따라 움직이게 해줘. 커서가 멀어지면 제자리로 돌아오게 해줘.",
+      "prompt_en": "Make the button follow the cursor up to 6px toward it. Return to place when the cursor moves away.",
+      "pairs": [
+        "press",
+        "pulse"
+      ],
+      "image_tip_ko": "정지 이미지에서는 버튼을 시선 중심에 두고 여백으로 끌어당깁니다.",
+      "image_motion_ko": "버튼이 커서 쪽으로 살짝 끌려오게",
+      "image_motion_en": "the button is drawn slightly toward the cursor",
+      "scenarios": [
+        "예약·문의"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "seats-left",
+      "category": "숫자·텍스트",
+      "name_ko": "남은 자리",
+      "term_en": "Seats Left",
+      "when_ko": "예약 가능한 자리가 얼마 안 남았음을 보여줄 때",
+      "demo": "num",
+      "prompt_ko": "남은 자리를 점 5개 중 채워진 점으로 보여주고, 예약이 차면 점이 하나씩 꺼지게 해줘. 실제 남은 자리 수와 다르게 표시하지 말고, 숫자가 0이면 '마감'으로 바꿔줘.",
+      "prompt_en": "Show remaining seats as filled dots out of five; each booking turns one dot off. Never display a number different from the real remaining seats, and switch to Sold Out at zero.",
+      "pairs": [
+        "count-up",
+        "pulse"
+      ],
+      "scenarios": [
+        "예약·문의"
+      ],
+      "industries": [
+        "미용·뷰티",
+        "학원·교육"
+      ],
+      "image_tip_ko": "정지 이미지에서는 '남은 자리 2' 같은 실제 숫자를 크게 표기합니다.",
+      "image_motion_ko": "자리 점이 하나씩 꺼지게",
+      "image_motion_en": "seat dots turn off one by one"
+    },
+    {
+      "id": "press",
+      "category": "호버·클릭",
+      "name_ko": "눌림 효과",
+      "term_en": "Press",
+      "when_ko": "버튼을 눌렀다는 느낌을 줄 때",
+      "demo": "btn",
+      "prompt_ko": "버튼을 누르는 순간 0.97배로 살짝 줄고 그림자도 얕아지게 해줘. 떼면 원래대로 돌아오게 해줘.",
+      "prompt_en": "When pressed, shrink the button slightly to 0.97x and flatten its shadow. Restore on release.",
+      "pairs": [
+        "pull-button",
+        "bounce"
+      ],
+      "image_tip_ko": "정지 이미지에서는 눌린 그림자 표현으로 버튼 질감을 냅니다.",
+      "image_motion_ko": "버튼이 눌리는 느낌으로 살짝 줄어들게",
+      "image_motion_en": "the button shrinks slightly as if pressed",
+      "scenarios": [
+        "예약·문의"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "pulse",
+      "category": "강조",
+      "name_ko": "맥박 뛰기",
+      "term_en": "Pulse",
+      "when_ko": "예약 버튼처럼 눌러야 하는 곳을 알릴 때",
+      "demo": "btn",
+      "prompt_ko": "버튼이 1배에서 1.04배로 커졌다 돌아오기를 1.6초 간격으로 반복하게 해줘. 너무 크지 않게 해줘.",
+      "prompt_en": "Make the button pulse from 1x to 1.04x and back every 1.6s. Keep the scale subtle.",
+      "pairs": [
+        "pull-button",
+        "shine"
+      ],
+      "image_tip_ko": "정지 이미지에서는 버튼 주변에 옅은 원형 강조를 넣어 눌러야 함을 알립니다.",
+      "image_motion_ko": "버튼이 맥박처럼 살짝 커졌다 돌아오게",
+      "image_motion_en": "the button pulses slightly",
+      "scenarios": [
+        "예약·문의"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "chat-rise",
+      "category": "등장",
+      "name_ko": "문의 버튼 떠오르기",
+      "term_en": "Chat Button Rise",
+      "when_ko": "카카오톡·전화 문의 버튼을 화면 아래에 띄울 때",
+      "demo": "btn",
+      "prompt_ko": "문의 버튼이 아래에서 떠오르며 나타나고, 3초 뒤 한 번만 살짝 흔들려 시선을 끌게 해줘. 본문을 가리지 않게 오른쪽 아래 여백을 확보하고, 반복 흔들기는 하지 말아줘.",
+      "prompt_en": "Make the contact button rise in from below, then wiggle once after 3s to catch attention. Keep clear space at the bottom right so it never covers body text, and do not repeat the wiggle.",
+      "pairs": [
+        "rise-up",
+        "shake"
+      ],
+      "scenarios": [
+        "예약·문의"
+      ],
+      "industries": [
+        "공통"
+      ],
+      "image_tip_ko": "정지 이미지에서는 문의 버튼을 화면 아래 고정 영역에 크게 배치합니다.",
+      "image_motion_ko": "문의 버튼이 떠오르며 나타나게",
+      "image_motion_en": "the contact button rises in"
+    },
+    {
+      "id": "bounce",
+      "category": "강조",
+      "name_ko": "통통 튀기",
+      "term_en": "Bounce",
+      "when_ko": "버튼이나 아이콘에 시선을 모을 때",
+      "demo": "btn",
+      "prompt_ko": "요소가 위로 8px 튀어 올랐다가 두 번 작게 튀며 멈추게 해줘. 전체 0.7초, 반복은 하지 말아줘.",
+      "prompt_en": "Make the element hop up 8px, bounce twice smaller, then stop. Total 0.7s, no looping.",
+      "pairs": [
+        "scale-in",
+        "pulse"
+      ],
+      "image_tip_ko": "정지 이미지에서는 요소를 살짝 띄운 그림자로 통통 튀는 느낌을 냅니다.",
+      "image_motion_ko": "요소가 가볍게 통통 튀게",
+      "image_motion_en": "elements bounce lightly",
+      "scenarios": [
+        "예약·문의"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "marquee",
+      "category": "스크롤",
+      "name_ko": "마퀴 흐름",
+      "term_en": "Marquee",
+      "when_ko": "후기나 키워드가 옆으로 흐를 때",
+      "demo": "text",
+      "prompt_ko": "문구 목록이 오른쪽에서 왼쪽으로 일정 속도로 계속 흐르게 해줘. 마우스를 올리면 멈추게 해줘.",
+      "prompt_en": "Make the list of phrases flow continuously from right to left at a steady speed. Pause on hover.",
+      "pairs": [
+        "parallax",
+        "fade-in"
+      ],
+      "image_tip_ko": "정지 이미지에서는 문구를 반복 배치해 흐르는 느낌을 암시합니다.",
+      "image_motion_ko": "문구가 옆으로 흐르게",
+      "image_motion_en": "text flows sideways",
+      "scenarios": [
+        "후기·신뢰"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "before-after",
+      "category": "호버·클릭",
+      "name_ko": "비포애프터 슬라이더",
+      "term_en": "Before-After Slider",
+      "when_ko": "시술·시공 전후를 한 화면에서 비교해 보여줄 때",
+      "demo": "card",
+      "prompt_ko": "전후 사진 두 장을 겹치고 가운데 손잡이를 좌우로 끌면 경계가 움직이며 비교되게 해줘. 손잡이는 손가락으로 끌기 쉽게 44px 이상으로 만들고, 전·후 라벨을 양쪽에 붙여줘.",
+      "prompt_en": "Overlap two before/after photos with a draggable center handle that moves the boundary. Make the handle at least 44px for touch, and label both sides Before and After.",
+      "pairs": [
+        "unfold-card",
+        "reveal"
+      ],
+      "scenarios": [
+        "후기·신뢰"
+      ],
+      "industries": [
+        "미용·뷰티",
+        "병원·상담"
+      ],
+      "image_tip_ko": "정지 이미지에서는 전후를 나란히 붙인 2단 사진으로 표현합니다.",
+      "image_motion_ko": "경계선이 좌우로 움직이며 전후가 비교되게",
+      "image_motion_en": "the boundary slides left and right comparing before and after"
+    },
+    {
+      "id": "count-up",
+      "category": "숫자·텍스트",
+      "name_ko": "숫자 카운트업",
+      "term_en": "Count Up",
+      "when_ko": "후기 수나 성과 숫자를 보여줄 때",
+      "demo": "num",
+      "prompt_ko": "숫자가 0부터 목표값까지 1.2초 동안 빠르게 올라가게 해줘. 화면에 들어올 때 한 번만 재생하고, 실제 확인된 숫자만 써줘.",
+      "prompt_en": "Count the number up from 0 to the target over 1.2s. Play once when it enters the viewport, and only use verified real numbers.",
+      "pairs": [
+        "pulse",
+        "reveal"
+      ],
+      "image_tip_ko": "정지 이미지에서는 큰 숫자와 작은 단위 표기로 성과감을 냅니다.",
+      "image_motion_ko": "숫자가 빠르게 올라가게",
+      "image_motion_en": "numbers count up quickly",
+      "scenarios": [
+        "후기·신뢰"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "reading-sweep",
+      "category": "숫자·텍스트",
+      "name_ko": "읽기 따라가기",
+      "term_en": "Reading Sweep",
+      "when_ko": "긴 문장을 읽는 속도에 맞춰 강조할 때",
+      "demo": "text",
+      "prompt_ko": "문장이 읽히는 순서대로 단어에 옅은 배경 강조가 차례로 지나가게 해줘. 전체 문장을 한 번에 다 강조하지 말아줘.",
+      "prompt_en": "Highlight the sentence with a faint background sweep in reading order. Do not highlight the whole sentence at once.",
+      "pairs": [
+        "letters",
+        "fade-in"
+      ],
+      "image_tip_ko": "정지 이미지에서는 핵심 문장에 형광펜 강조를 넣어 읽는 순서를 안내합니다.",
+      "image_motion_ko": "문장 강조가 읽는 순서대로 지나가게",
+      "image_motion_en": "a highlight sweeps in reading order",
+      "scenarios": [
+        "후기·신뢰"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "review-stars",
+      "category": "숫자·텍스트",
+      "name_ko": "후기 별 채우기",
+      "term_en": "Review Stars Fill",
+      "when_ko": "후기 평점을 별이 차오르는 움직임으로 보여줄 때",
+      "demo": "num",
+      "prompt_ko": "별 5개가 왼쪽부터 0.15초 간격으로 채워지게 해줘. 실제 후기 평점만큼만 채우고, 평점 숫자를 함께 표기해 과장되지 않게 해줘.",
+      "prompt_en": "Fill five stars from the left at 0.15s intervals. Fill only up to the real review rating and show the numeric score beside them so it never overstates.",
+      "pairs": [
+        "count-up",
+        "letters"
+      ],
+      "scenarios": [
+        "후기·신뢰"
+      ],
+      "industries": [
+        "공통"
+      ],
+      "image_tip_ko": "정지 이미지에서는 실제 평점만큼 채운 별과 숫자 점수를 함께 표기합니다.",
+      "image_motion_ko": "별이 왼쪽부터 채워지게",
+      "image_motion_en": "stars fill from the left"
+    },
+    {
+      "id": "sticky-swap",
+      "category": "스크롤",
+      "name_ko": "고정 후 교체",
+      "term_en": "Sticky Swap",
+      "when_ko": "설명 문구는 고정되고 사진만 바뀔 때",
+      "demo": "card",
+      "prompt_ko": "왼쪽 설명은 화면에 고정하고, 스크롤에 따라 오른쪽 사진만 차례로 바뀌게 해줘. 사진 교체는 부드럽게 겹쳐지게 해줘.",
+      "prompt_en": "Pin the description on the left and swap only the photo on the right as the user scrolls. Crossfade the photos smoothly.",
+      "pairs": [
+        "reveal",
+        "fade-in"
+      ],
+      "image_tip_ko": "정지 이미지에서는 같은 설명에 사진만 바꾼 카드 세트로 표현합니다.",
+      "image_motion_ko": "설명 요소는 고정되고 사진만 바뀌게",
+      "image_motion_en": "the description stays fixed while only the photo changes",
+      "scenarios": [
+        "메뉴·상품"
+      ],
+      "industries": [
+        "미용·뷰티",
+        "음식점·카페"
+      ]
+    },
+    {
+      "id": "tilt",
+      "category": "강조",
+      "name_ko": "기울어 강조",
+      "term_en": "Tilt",
+      "when_ko": "카드에 마우스를 올렸을 때 입체감을 줄 때",
+      "demo": "card",
+      "prompt_ko": "카드에 마우스를 올리면 마우스 방향으로 최대 6도까지 기울어지게 해줘. 벗어나면 부드럽게 돌아오게 해줘.",
+      "prompt_en": "When the mouse hovers over the card, tilt it up to 6deg toward the cursor. Ease back smoothly when the cursor leaves.",
+      "pairs": [
+        "unfold-card",
+        "shine"
+      ],
+      "image_tip_ko": "정지 이미지에서는 카드를 살짝 기울여 입체감을 냅니다.",
+      "image_motion_ko": "카드가 살짝 기울어지게",
+      "image_motion_en": "the card tilts slightly",
+      "scenarios": [
+        "메뉴·상품"
+      ],
+      "industries": [
+        "쇼핑·판매"
+      ]
+    },
+    {
+      "id": "menu-indicator",
+      "category": "호버·클릭",
+      "name_ko": "메뉴 표시 이동",
+      "term_en": "Menu Indicator",
+      "when_ko": "메뉴 분류 탭을 눌렀을 때 현재 위치를 표시할 때",
+      "demo": "text",
+      "prompt_ko": "탭을 누르면 표시 막대가 이전 탭에서 새 탭으로 0.3초 동안 미끄러져 이동하게 해줘. 막대 너비는 탭 글자 너비에 맞추고, 내용은 막대 도착과 함께 바뀌게 해줘.",
+      "prompt_en": "On tab tap, slide the indicator bar from the previous tab to the new one over 0.3s, matching the tab text width. Swap the content as the bar arrives.",
+      "pairs": [
+        "underline",
+        "slide-in"
+      ],
+      "scenarios": [
+        "메뉴·상품"
+      ],
+      "industries": [
+        "음식점·카페",
+        "쇼핑·판매"
+      ],
+      "image_tip_ko": "정지 이미지에서는 선택된 분류만 강조색으로 표기합니다.",
+      "image_motion_ko": "표시 막대가 탭 사이를 미끄러져 이동하게",
+      "image_motion_en": "the indicator slides between tabs"
+    },
+    {
+      "id": "underline",
+      "category": "호버·클릭",
+      "name_ko": "밑줄 그어지기",
+      "term_en": "Underline Grow",
+      "when_ko": "메뉴나 링크에 마우스를 올렸을 때",
+      "demo": "text",
+      "prompt_ko": "링크에 마우스를 올리면 밑줄이 왼쪽에서 오른쪽으로 0.3초 동안 그어지게 해줘. 글자 색은 바꾸지 말아줘.",
+      "prompt_en": "On hover, draw an underline under the link from left to right over 0.3s. Do not change the text color.",
+      "pairs": [
+        "line-draw",
+        "fade-in"
+      ],
+      "image_tip_ko": "정지 이미지에서는 강조 밑줄을 직접 그어 넣습니다.",
+      "image_motion_ko": "밑줄이 왼쪽에서 그어지게",
+      "image_motion_en": "an underline draws from the left",
+      "scenarios": [
+        "메뉴·상품"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "slide-in",
+      "category": "등장",
+      "name_ko": "옆에서 밀려오기",
+      "term_en": "Slide In",
+      "when_ko": "후기 카드나 메뉴가 옆에서 들어올 때",
+      "demo": "card",
+      "prompt_ko": "요소가 왼쪽 40px 밖에서 제자리로 0.5초 동안 밀려 들어오게 해줘. 튀지 않게 ease-out으로 마무리해줘.",
+      "prompt_en": "Make the element slide in from 40px to the left over 0.5s. Finish gently with ease-out, no bouncing.",
+      "pairs": [
+        "fade-in",
+        "tilt"
+      ],
+      "image_tip_ko": "정지 이미지에서는 요소를 한쪽으로 치우쳐 배치해 들어오는 방향을 암시합니다.",
+      "image_motion_ko": "요소가 옆에서 밀려 들어오게",
+      "image_motion_en": "elements slide in from the side",
+      "scenarios": [
+        "메뉴·상품"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "slide-out",
+      "category": "퇴장",
+      "name_ko": "옆으로 밀려 나가기",
+      "term_en": "Slide Out",
+      "when_ko": "목록 항목이 옆으로 빠질 때",
+      "demo": "card",
+      "prompt_ko": "요소가 오른쪽으로 40px 밀려나며 0.45초 동안 사라지게 해줘. 다음 항목이 빈자리를 자연스럽게 메우게 해줘.",
+      "prompt_en": "Make the element slide out 40px to the right while fading over 0.45s. Let the next item naturally fill the gap.",
+      "pairs": [
+        "slide-in",
+        "fade-out"
+      ],
+      "image_tip_ko": "정지 이미지에서는 요소를 가장자리로 밀어 시선을 다음으로 넘깁니다.",
+      "image_motion_ko": "요소가 옆으로 밀려 나가게",
+      "image_motion_en": "elements slide out to the side",
+      "scenarios": [
+        "메뉴·상품"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "fly-cart",
+      "category": "호버·클릭",
+      "name_ko": "장바구니로 날아가기",
+      "term_en": "Fly to Cart",
+      "when_ko": "상품을 장바구니에 담는 순간을 보여줄 때",
+      "demo": "card",
+      "prompt_ko": "담기 버튼을 누르면 상품 썸네일이 작아지며 장바구니 아이콘 쪽으로 포물선을 그리며 날아가게 해줘. 도착하면 장바구니 숫자 배지가 1 올라가며 한 번 튀게 해줘.",
+      "prompt_en": "On Add, shrink the product thumbnail and fly it along a curve to the cart icon. On arrival, bounce the cart count badge as it increments by one.",
+      "pairs": [
+        "scale-out",
+        "bounce"
+      ],
+      "scenarios": [
+        "메뉴·상품"
+      ],
+      "industries": [
+        "쇼핑·판매"
+      ],
+      "image_tip_ko": "정지 이미지에서는 담기 버튼 옆에 장바구니 수량을 함께 표기합니다.",
+      "image_motion_ko": "상품 썸네일이 장바구니로 날아가게",
+      "image_motion_en": "the thumbnail flies to the cart"
+    },
+    {
+      "id": "skeleton",
+      "category": "등장",
+      "name_ko": "스켈레톤 로딩",
+      "term_en": "Skeleton Loading",
+      "when_ko": "사진·목록이 늦게 뜰 때 빈 화면 대신 보여줄 때",
+      "demo": "card",
+      "prompt_ko": "내용이 로딩되는 동안 회색 블록 뼈대가 옅게 반짝이며 자리를 잡게 해줘. 실제 내용이 오면 블록과 같은 높이로 교체해 화면이 튀지 않게 해줘.",
+      "prompt_en": "While content loads, show softly shimmering gray skeleton blocks holding the layout. Swap in real content at the same height so the page does not jump.",
+      "pairs": [
+        "fade-in",
+        "shine"
+      ],
+      "scenarios": [
+        "안내·이동"
+      ],
+      "industries": [
+        "공통"
+      ],
+      "image_tip_ko": "정지 이미지에서는 빈 틀 대신 실제 사진 비율의 회색 면으로 자리를 잡습니다.",
+      "image_motion_ko": "회색 뼈대 블록이 반짝이며 자리를 잡게",
+      "image_motion_en": "skeleton blocks shimmer in place"
+    },
+    {
+      "id": "sink-out",
+      "category": "퇴장",
+      "name_ko": "아래로 사라지기",
+      "term_en": "Sink Out",
+      "when_ko": "카드가 아래로 내려가며 정리될 때",
+      "demo": "card",
+      "prompt_ko": "요소가 아래로 16px 내려가며 0.45초 동안 투명해지게 해줘. 급하게 떨어지지 않게 ease-in으로 해줘.",
+      "prompt_en": "Make the element sink 16px down while fading out over 0.45s. Use ease-in so it does not drop abruptly.",
+      "pairs": [
+        "fade-out",
+        "scale-out"
+      ],
+      "image_tip_ko": "정지 이미지에서는 요소를 아래쪽에 작게 배치해 정리된 느낌을 냅니다.",
+      "image_motion_ko": "요소가 아래로 내려가며 사라지게",
+      "image_motion_en": "elements sink down and disappear",
+      "scenarios": [
+        "안내·이동"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "accordion",
+      "category": "호버·클릭",
+      "name_ko": "아코디언 펼치기",
+      "term_en": "Accordion",
+      "when_ko": "자주 묻는 질문을 접었다 펼칠 때",
+      "demo": "card",
+      "prompt_ko": "질문을 누르면 답변이 0.3초 동안 부드럽게 펼쳐지고, 다른 질문을 열면 앞의 답변은 접히게 해줘. 펼침 상태는 화살표 방향으로 표시하고, 키보드 탭으로도 열 수 있게 해줘.",
+      "prompt_en": "On tap, expand the answer smoothly over 0.3s and collapse the previously open one. Show state with a rotating arrow and make it keyboard accessible.",
+      "pairs": [
+        "unfold-card",
+        "underline"
+      ],
+      "scenarios": [
+        "안내·이동"
+      ],
+      "industries": [
+        "공통"
+      ],
+      "image_tip_ko": "정지 이미지에서는 질문과 답을 한 카드에 함께 보여줍니다.",
+      "image_motion_ko": "답변이 부드럽게 펼쳐지게",
+      "image_motion_en": "the answer expands smoothly"
+    },
+    {
+      "id": "open-badge",
+      "category": "등장",
+      "name_ko": "영업중 배지",
+      "term_en": "Open-Now Badge",
+      "when_ko": "지금 영업 중인지 한눈에 알려줄 때",
+      "demo": "text",
+      "prompt_ko": "영업중 배지가 뒤집히며 나타나고, 옆에 초록 점이 2초 간격으로 옅게 깜빡이게 해줘. 영업시간이 지나면 배지를 '영업 종료'로 바꾸는 조건도 함께 넣어줘.",
+      "prompt_en": "Flip the Open badge in with a green dot softly blinking every 2s. Add a condition that switches the badge to Closed after business hours.",
+      "pairs": [
+        "flip",
+        "pulse"
+      ],
+      "scenarios": [
+        "안내·이동"
+      ],
+      "industries": [
+        "공통"
+      ],
+      "image_tip_ko": "정지 이미지에서는 영업시간 문구 옆에 초록 점과 '영업중'을 함께 표기합니다.",
+      "image_motion_ko": "영업중 배지가 뒤집히며 나타나게",
+      "image_motion_en": "the open badge flips in"
+    },
+    {
+      "id": "map-pin",
+      "category": "등장",
+      "name_ko": "지도 핀 떨어지기",
+      "term_en": "Map Pin Drop",
+      "when_ko": "오시는 길 지도에서 위치를 한 번에 짚어줄 때",
+      "demo": "card",
+      "prompt_ko": "지도 핀이 위에서 떨어져 제자리에 꽂히며 한 번 튀게 해줘. 떨어지는 시간은 0.5초, 착지 지점에 옅은 그림자가 퍼지게 해줘.",
+      "prompt_en": "Make a map pin drop from above and land with one small bounce over 0.5s, with a soft shadow spreading at the landing point.",
+      "pairs": [
+        "bounce",
+        "rise-up"
+      ],
+      "scenarios": [
+        "안내·이동"
+      ],
+      "industries": [
+        "공통"
+      ],
+      "image_tip_ko": "정지 이미지에서는 핀을 크게 두고 주소 문구를 바로 아래 붙입니다.",
+      "image_motion_ko": "지도 핀이 떨어져 꽂히게",
+      "image_motion_en": "a map pin drops and sticks"
+    },
+    {
+      "id": "progress",
+      "category": "스크롤",
+      "name_ko": "진행 막대",
+      "term_en": "Progress Bar",
+      "when_ko": "글을 얼마나 읽었는지 보여줄 때",
+      "demo": "bar",
+      "prompt_ko": "페이지 맨 위에 읽기 진행 막대를 두고, 스크롤 비율만큼 너비가 차오르게 해줘. 색은 브랜드 강조색, 높이는 3px로 해줘.",
+      "prompt_en": "Put a reading progress bar at the top of the page that fills with scroll ratio. Brand accent color, 3px tall.",
+      "pairs": [
+        "reveal",
+        "count-up"
+      ],
+      "image_tip_ko": "정지 이미지에서는 단계 표시 막대를 직접 그려 진행도를 보여줍니다.",
+      "image_motion_ko": "아래 진행 막대가 차오르게",
+      "image_motion_en": "a progress bar fills at the bottom",
+      "scenarios": [
+        "안내·이동"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "scale-out",
+      "category": "퇴장",
+      "name_ko": "축소 퇴장",
+      "term_en": "Scale Out",
+      "when_ko": "팝업이나 선택 카드가 닫힐 때",
+      "demo": "card",
+      "prompt_ko": "요소가 1배에서 0.9배로 줄며 0.35초 동안 사라지게 해줘. 중심 기준으로 줄어들게 해줘.",
+      "prompt_en": "Make the element shrink from 1x to 0.9x while fading out over 0.35s. Scale from the center.",
+      "pairs": [
+        "scale-in",
+        "fade-out"
+      ],
+      "image_tip_ko": "정지 이미지에서는 요소를 작게 줄여 중요도를 낮춥니다.",
+      "image_motion_ko": "요소가 작아지며 사라지게",
+      "image_motion_en": "elements shrink and disappear",
+      "scenarios": [
+        "안내·이동"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "toast",
+      "category": "등장",
+      "name_ko": "토스트 알림",
+      "term_en": "Toast Notice",
+      "when_ko": "예약 완료·복사 완료 같은 짧은 알림을 띄울 때",
+      "demo": "card",
+      "prompt_ko": "알림이 화면 아래에서 떠올라 2.5초 머물다 사라지게 해줘. 본문을 가리지 않게 아래쪽에 두고, 여러 알림이 겹치면 위로 쌓이게 해줘.",
+      "prompt_en": "Make the notice rise from the bottom, stay 2.5s, then fade away. Keep it at the bottom so it never covers body text, and stack multiple notices upward.",
+      "pairs": [
+        "rise-up",
+        "fade-out"
+      ],
+      "scenarios": [
+        "안내·이동"
+      ],
+      "industries": [
+        "공통"
+      ],
+      "image_tip_ko": "정지 이미지에서는 알림 문구를 버튼 바로 아래에 작게 표기합니다.",
+      "image_motion_ko": "알림이 아래에서 떠올라 사라지게",
+      "image_motion_en": "the notice rises and fades away"
+    },
+    {
+      "id": "fade-out",
+      "category": "퇴장",
+      "name_ko": "페이드 아웃",
+      "term_en": "Fade Out",
+      "when_ko": "알림이나 안내 문구가 사라질 때",
+      "demo": "text",
+      "prompt_ko": "요소가 투명도 1에서 0으로 0.4초 동안 사라지게 해줘. 사라진 뒤에는 자리를 차지하지 않게 해줘.",
+      "prompt_en": "Make the element fade out over 0.4s, opacity from 1 to 0. After it disappears, it should not take up space.",
+      "pairs": [
+        "fade-in",
+        "sink-out"
+      ],
+      "image_tip_ko": "정지 이미지에서는 보조 문구를 옅은 색으로 낮춰 물러나게 합니다.",
+      "image_motion_ko": "요소가 부드럽게 사라지게",
+      "image_motion_en": "elements fade away smoothly",
+      "scenarios": [
+        "안내·이동"
+      ],
+      "industries": [
+        "공통"
+      ]
+    },
+    {
+      "id": "shake",
+      "category": "강조",
+      "name_ko": "흔들기",
+      "term_en": "Shake",
+      "when_ko": "입력 오류처럼 다시 보게 할 때",
+      "demo": "btn",
+      "prompt_ko": "요소가 좌우로 6px씩 세 번 흔들리게 해줘. 전체 0.4초로 짧게 끝내고, 오류 안내 문구와 함께 보여줘.",
+      "prompt_en": "Shake the element left and right by 6px, three times. Keep it short at 0.4s total, paired with an error message.",
+      "pairs": [
+        "press",
+        "fade-in"
+      ],
+      "image_tip_ko": "정지 이미지에서는 기울어진 배치와 경고 색으로 긴장감을 냅니다.",
+      "image_motion_ko": "요소가 짧게 흔들리게",
+      "image_motion_en": "elements shake briefly",
+      "scenarios": [
+        "안내·이동"
+      ],
+      "industries": [
+        "공통"
+      ]
+    }
+  ],
+  "scenarios": [
+    "첫인상",
+    "가격·혜택",
+    "예약·문의",
+    "후기·신뢰",
+    "메뉴·상품",
+    "안내·이동"
+  ]
+}

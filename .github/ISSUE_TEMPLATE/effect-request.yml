@@ -1,0 +1,44 @@
+name: 효과 요청
+description: 사전에 추가하면 좋을 모션 효과를 제안합니다
+title: "[효과 요청] "
+labels: ["effect-request"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 효과 이름
+      description: 한국어 이름과 영어 용어를 적어주세요 (예: 아래서 떠오르기 / Rise Up)
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 카테고리
+      options:
+        - 등장
+        - 퇴장
+        - 강조
+        - 스크롤
+        - 호버·클릭
+        - 숫자·텍스트
+    validations:
+      required: true
+  - type: textarea
+    id: when
+    attributes:
+      label: 언제 쓰면 좋은가요?
+      description: 어떤 화면·상황에서 이 움직임이 필요한지 적어주세요
+    validations:
+      required: true
+  - type: textarea
+    id: motion
+    attributes:
+      label: 움직임 설명
+      description: "구체적인 수치로 적어주세요 (예: 아래 24px에서 0.6초 동안 ease-out으로 떠오름)"
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: 참고 링크 (선택)
+      description: 비슷한 움직임을 볼 수 있는 페이지가 있으면 적어주세요. 타인의 코드를 복사해 넣지는 마세요.
